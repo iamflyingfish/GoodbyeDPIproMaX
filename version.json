@@ -8,8 +8,8 @@
   "setup_url": "https://raw.githubusercontent.com/sakaryacanavari-promax/GoodbyeDPIproMaX/main/GoodbyeDPI_ProMAX_Setup.exe",
   "setup_sha256": "136A7086F7EE172C9F0EC97225796E4E23A3A9159BA6D5648A66FAEAD8A891E8",
   "changelog": [
-    "Ping Fırlaması (1000+ ms) Düzeltmesi: Rust motoru (promax_core.dll) artık tüm gelen TCP RST paketlerini koşulsuz düşürmek yerine SYN-ACK TTL farkına göre yalnızca İSS DPI kutularının ürettiği sahte RST paketlerini engelliyor; meşru sunucu bağlantılarındaki 1 saniyelik TCP RTO takılmaları giderildi.",
-    "Düşük Gecikmeli Bağlantı & TLS Probu: TestTcpConnect ve TestTlsHandshake problarına IPv4 öncelikli çözümleme ve TCP NoDelay eklendi; bozuk/yavaş IPv6 rotalarından kaynaklanan yapay 1000+ ms ölçüm gecikmeleri kaldırıldı.",
-    "Genel kararlılık iyileştirmeleri ve birim test doğrulamaları tamamlandı."
+    "Ani ping fırlamaları çözüldü: Motor artık tüm bağlantı kesme sinyallerini değil, sadece ISS kaynaklı sahte engellemeleri durduruyor. Bu sayede normal bağlantılarda yaşanan 1 saniyelik takılmalar ve 1000+ ms ping sıçramaları giderildi.",
+    "Bağlantı ve gecikme testleri iyileştirildi: Sorunlu IPv6 yönlendirmeleri yüzünden ping değerlerinin olduğundan yüksek (1000+ ms) görünmesine yol açan gecikme sorunu düzeltildi. Ölçümler artık daha hızlı ve doğru sonuç veriyor.",
+    "Genel kararlılık ve performans iyileştirmeleri yapıldı"
   ]
 }
