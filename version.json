@@ -1,15 +1,18 @@
 {
-  "version": "0.6.1",
+  "version": "0.6.2",
   "min_supported_version": "0.6.0",
-  "mandatory": false,
-  "title": "GoodbyeDPI Pro MAX - v0.6.1 Güncellemesi",
+  "mandatory": true,
+  "title": "GoodbyeDPI Pro MAX - v0.6.2 Güncellemesi",
   "download_url": "https://raw.githubusercontent.com/sakaryacanavari-promax/GoodbyeDPIproMaX/main/GoodbyeDPI-ProMAX.zip",
-  "sha256": "8CEC5E7BB15798D805B9D2D6B91F7379988A8F15DD2229F3CB41A744199CBB35",
+  "sha256": "7BCD36F1FD820ECAEF62F2B7727AB32A0A09DEB5A19242AA322BD32DAA96E2DE",
   "setup_url": "https://raw.githubusercontent.com/sakaryacanavari-promax/GoodbyeDPIproMaX/main/GoodbyeDPI_ProMAX_Setup.exe",
-  "setup_sha256": "136A7086F7EE172C9F0EC97225796E4E23A3A9159BA6D5648A66FAEAD8A891E8",
+  "setup_sha256": "B06A0DEDB745EAD6C9A7DCD5680BCF4B1E54A8143F47D1B1FBC0459A204E3D86",
   "changelog": [
-    "Ani ping fırlamaları çözüldü: Motor artık tüm bağlantı kesme sinyallerini değil, sadece ISS kaynaklı sahte engellemeleri durduruyor. Bu sayede normal bağlantılarda yaşanan 1 saniyelik takılmalar ve 1000+ ms ping sıçramaları giderildi.",
-    "Bağlantı ve gecikme testleri iyileştirildi: Sorunlu IPv6 yönlendirmeleri yüzünden ping değerlerinin olduğundan yüksek (1000+ ms) görünmesine yol açan gecikme sorunu düzeltildi. Ölçümler artık daha hızlı ve doğru sonuç veriyor.",
-    "Genel kararlılık ve performans iyileştirmeleri yapıldı"
+    "Akıllı Geçici Duraklatma (Sistem Tepsisi): Anti-Cheat oyunları, banka veya e-Devlet girişleri için korumayı 15 dk, 30 dk veya 1 saat geçici duraklatma eklendi; süre dolduğunda koruma otomatik olarak yeniden başlar.",
+    "Hızlı Klavye Kısayolları: Ana pencere açıkken Ctrl+Space / F5 (Başlat/Durdur), Ctrl+D (DNS Önbelleğini Temizle) ve Ctrl+G (Oyun Modu) kısayolları eklendi.",
+    "Tek Tıkla Ayar Yedekleme & Geri Yükleme: Sistem tepsisinden profil, DNS ve tepsi tercihlerini güvenli .json dosyası olarak dışa/içe aktarma eklendi (oturum bilgileri dışa aktarılmaz).",
+    "Whitelist Yöneticisi Canlı Erişim Testi & Çoklu Ekleme: Tek tıkla TLS 443 erişim/gecikme testi ve virgül/boşlukla ayrılmış birden fazla alan adını tek seferde ekleme desteği eklendi.",
+    "Canlı Rust Motoru İstatistikleri & Dinamik Tepsi İpucu: Sorun Giderme Asistanı canlı paket/sahte RST sayacını, sistem tepsisi simgesi ise aktif profil ve duraklatma durumunu anlık gösterir.",
+    "Yanlış WinDivert_DevreDisi Uyarısı Düzeltmesi ve Telemetri Paneli Cihaz–Hesap (@kullanici) Eşleştirmesi tamamlandı."
   ]
 }
