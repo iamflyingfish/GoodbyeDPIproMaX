@@ -12,7 +12,6 @@
     "14 Günlük Kesintisiz Oturum: Oturum süresi 3 günden 14 güne çıkarıldı. Oturum yenilemelerinin kaydedilmemesi hatası giderildi; simge durumunda (sessiz) açılışlarda da oturum artık arka planda otomatik tazeleniyor.",
     "Yeni Açılış Animasyonu: Uygulama başlangıcına özel efektli açılış animasyonu eklendi.",
     "Yenilenen Alt Panel ve Ayarlar: Oyun Modu kartı sadeleştirildi; Kapatıldığında tepsiye küçült ve Windows ile otomatik başlat seçenekleri daha modern ve düzenli bir tasarımla yenilendi.",
-    "Görsel Hata Giderildi: Oyun Modu açıldığında anahtarın arkasında kalan koyu dikdörtgen lekesi tamamen düzeltildi.",
     "Temiz Alt Bar: Kullanıcı adı ve Çıkış alanı sadeleştirildi; sağ alt köşedeki imza by @anecdotFPS olarak güncellendi.",
     "Ayar Yedeği: Yedekten geri yükleme yaparken artık tema ayarları da eksiksiz geri yükleniyor ve dosya formatı doğrulanıyor.",
     "Genel Kararlılık: Koruma kapalıyken veya işlem sürerken F5 / hızlı duraklatmanın çift tetiklenmesi engellendi; domain test aracındaki metin işleme tutarsızlığı giderildi."
