@@ -1,0 +1,12 @@
+# GitHub Linguist rules
+*.cs linguist-detectable=true
+*.rs linguist-detectable=true
+*.ps1 linguist-detectable=true
+core/** linguist-vendored
+docs/** linguist-vendored
+*.exe linguist-vendored
+*.zip linguist-vendored
+*.dll linguist-vendored
+*.sys linguist-vendored
+*.png linguist-vendored
+*.ico linguist-vendored
