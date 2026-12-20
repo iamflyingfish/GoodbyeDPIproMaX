@@ -6,12 +6,13 @@ Türkiye'deki ISS'lerde Discord ve erişim sorunu yaşanan siteler için komut s
 
 ## İndirme
 
-- **Kurulum (önerilen):** [ProMAX-Setup.exe](https://raw.githubusercontent.com/iamflyingfish/GoodbyeDPIproMaX/main/ProMAX-Setup.exe)
-- **Taşınabilir paket:** [GoodbyeDPI-ProMAX.zip](https://raw.githubusercontent.com/iamflyingfish/GoodbyeDPIproMaX/main/GoodbyeDPI-ProMAX.zip)
+- **Kurulum (önerilen):** [ProMAX-Setup.exe](https://github.com/iamflyingfish/GoodbyeDPIproMaX/releases/latest/download/ProMAX-Setup.exe)
+- **Taşınabilir paket:** [GoodbyeDPI-ProMAX.zip](https://github.com/iamflyingfish/GoodbyeDPIproMaX/releases/latest/download/GoodbyeDPI-ProMAX.zip)
+- **Tüm sürümler ve özetler:** [Releases](https://github.com/iamflyingfish/GoodbyeDPIproMaX/releases/latest) · [SHA256SUMS.txt](https://github.com/iamflyingfish/GoodbyeDPIproMaX/releases/latest/download/SHA256SUMS.txt)
 
 Gereksinim: Windows 10 veya 11 (x64), yönetici izni.
 
-> `WinDivert64.sys` sürücüsü imzalıdır. `ProMAX-Setup.exe` ve `GoodbyeDPI_ProMAX.exe` henüz Authenticode imzalı olmadığı için Windows SmartScreen uyarı gösterebilir. Kurulum dosyasını doğrulamak için `version.json` içindeki `setup_sha256` ve `sha256` özetlerini kontrol edebilirsiniz.
+> `WinDivert64.sys` sürücüsü imzalıdır. `ProMAX-Setup.exe` ve `GoodbyeDPI_ProMAX.exe` henüz Authenticode imzalı olmadığı için Windows SmartScreen uyarı gösterebilir. Kurulum dosyasını `SHA256SUMS.txt` ile doğrulayabilirsiniz.
 
 ## Özellikler
 
