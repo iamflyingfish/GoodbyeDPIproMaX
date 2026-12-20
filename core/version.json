@@ -1,7 +1,7 @@
 {
   "version": "0.6.5",
   "min_supported_version": "0.6.0",
-  "mandatory": true,
+  "mandatory": false,
   "title": "GoodbyeDPI Pro MAX - v0.6.5 Güncellemesi",
   "download_url": "https://raw.githubusercontent.com/iamflyingfish/GoodbyeDPIproMaX/main/GoodbyeDPI-ProMAX.zip",
   "sha256": "EDF4F6A88AF1BB1E0D2C101F11039848B843D6703CE452F6DC23049E61618E84",
