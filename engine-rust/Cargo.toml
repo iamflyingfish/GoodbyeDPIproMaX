@@ -1,0 +1,17 @@
+[package]
+name = "promax_core"
+version = "0.6.4"
+edition = "2021"
+authors = ["GoodbyeDPI Pro MAX"]
+description = "High-performance zero-allocation Rust DPI manipulation engine for GoodbyeDPI Pro MAX"
+
+[lib]
+name = "promax_core"
+crate-type = ["cdylib"]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

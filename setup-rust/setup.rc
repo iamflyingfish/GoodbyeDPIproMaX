@@ -1,0 +1,31 @@
+1 24 "../core/app.manifest"
+2 ICON "../core/app.ico"
+
+1 VERSIONINFO
+FILEVERSION 0,6,4,0
+PRODUCTVERSION 0,6,4,0
+FILEFLAGSMASK 0x3fL
+FILEFLAGS 0x0L
+FILEOS 0x40004L
+FILETYPE 0x1L
+FILESUBTYPE 0x0L
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "CompanyName", "GoodbyeDPI Turkey Project"
+      VALUE "FileDescription", "GoodbyeDPI Pro MAX Kurulum"
+      VALUE "FileVersion", "0.6.4.0"
+      VALUE "InternalName", "ProMAX-Setup"
+      VALUE "LegalCopyright", "Copyright (c) 2026 GoodbyeDPI Turkey"
+      VALUE "OriginalFilename", "ProMAX-Setup.exe"
+      VALUE "ProductName", "GoodbyeDPI Pro MAX"
+      VALUE "ProductVersion", "0.6.4.0"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x0409, 1200
+  END
+END
