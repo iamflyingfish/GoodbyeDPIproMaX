@@ -45,5 +45,5 @@ powershell -ExecutionPolicy Bypass -File compile_setup.ps1
 Bu proje [MIT Lisansı](LICENSE) ile dağıtılır.
 
 Kullanılan bileşenler:
-- [GoodbyeDPI](https://github.com/ValdikSS/GoodbyeDPI) — ValdikSS (Apache 2.0)
-- [WinDivert](https://github.com/basil00/WinDivert) — basil00 (LGPLv3 / GPLv2)
+- [GoodbyeDPI](https://github.com/ValdikSS/GoodbyeDPI), ValdikSS (Apache 2.0)
+- [WinDivert](https://github.com/basil00/WinDivert), basil00 (LGPLv3 / GPLv2)
