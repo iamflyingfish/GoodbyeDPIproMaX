@@ -6,9 +6,9 @@ Discord ve erişim sorunu yaşanan siteler için Windows uygulaması. [GoodbyeDP
 
 <a href="https://github.com/iamflyingfish/GoodbyeDPIproMaX/releases/latest/download/ProMAX-Setup.exe"><img src="docs/btn-setup.svg" width="260" height="62" alt="ProMAX-Setup.exe indir"></a>&nbsp;&nbsp;<a href="https://github.com/iamflyingfish/GoodbyeDPIproMaX/releases/latest/download/GoodbyeDPI-ProMAX.zip"><img src="docs/btn-zip.svg" width="214" height="62" alt="Taşınabilir ZIP indir"></a>
 
-<sub>Windows 10/11 (64-bit) ve yönetici izni gerekir · <a href="https://github.com/iamflyingfish/GoodbyeDPIproMaX/releases/latest">Tüm sürümler</a> · <a href="https://github.com/iamflyingfish/GoodbyeDPIproMaX/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a></sub>
+Windows 10/11 (x64), yönetici izni gerekir. [Sürümler](https://github.com/iamflyingfish/GoodbyeDPIproMaX/releases/latest) · [SHA-256](https://github.com/iamflyingfish/GoodbyeDPIproMaX/releases/latest/download/SHA256SUMS.txt)
 
-> `WinDivert64.sys` imzalıdır. EXE dosyaları henüz imzasız olduğu için açarken SmartScreen uyarısı çıkabilir. Dosyayı yukarıdaki `SHA256SUMS.txt` ile kontrol edebilirsiniz.
+> `WinDivert64.sys` imzalıdır. EXE dosyaları henüz imzasız olduğu için açarken SmartScreen uyarısı çıkabilir. Dosyayı `SHA-256` bağlantısıyla kontrol edebilirsiniz.
 
 ## Arayüz
 
