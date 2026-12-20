@@ -4,7 +4,7 @@ Discord ve erişim sorunu yaşanan siteler için Windows uygulaması. [GoodbyeDP
 
 ## İndirme
 
-<a href="https://github.com/iamflyingfish/GoodbyeDPIproMaX/releases/latest/download/ProMAX-Setup.exe"><img src="docs/dl-setup.svg" width="276" height="54" alt="ProMAX-Setup.exe indir"></a>&nbsp;&nbsp;<a href="https://github.com/iamflyingfish/GoodbyeDPIproMaX/releases/latest/download/GoodbyeDPI-ProMAX.zip"><img src="docs/dl-zip.svg" width="224" height="54" alt="Taşınabilir ZIP indir"></a>
+<a href="https://github.com/iamflyingfish/GoodbyeDPIproMaX/releases/latest/download/ProMAX-Setup.exe"><img src="docs/dl-setup.svg" width="226" height="54" alt="ProMAX-Setup.exe indir"></a>&nbsp;&nbsp;<a href="https://github.com/iamflyingfish/GoodbyeDPIproMaX/releases/latest/download/GoodbyeDPI-ProMAX.zip"><img src="docs/dl-zip.svg" width="186" height="54" alt="Taşınabilir ZIP indir"></a>
 
 <sub>Windows 10/11 (64-bit) ve yönetici izni gerekir · <a href="https://github.com/iamflyingfish/GoodbyeDPIproMaX/releases/latest">Tüm sürümler</a> · <a href="https://github.com/iamflyingfish/GoodbyeDPIproMaX/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a></sub>
 
