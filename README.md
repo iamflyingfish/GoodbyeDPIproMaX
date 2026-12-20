@@ -20,38 +20,49 @@ Gereksinim: Windows 10 veya 11 (x64), yönetici izni.
 
 ![Ana Panel](docs/panel.png)
 
-* **Üst çubuk:** Sürüm bilgisini, tema menüsünü (kış efekti dahil), koruma durumunu (`Aktif` / `Kapalı`) ve anlık gecikme değerini gösterir.
-* **Bağlantı Profili:** Kullanılan ISS profilini otomatik algılar. İsterseniz listeden Türk Telekom, Superonline, Vodafone, Kablonet, TurkNet, Millenicom, Netspeed veya GıbırNet seçebilirsiniz.
+* **Üst çubuk:** Sürüm bilgisi, tema menüsü, koruma durumu (`Aktif` / `Kapalı`) ve gecikme değeri.
+* **Bağlantı Profili:** Kullanılan ISS profilini otomatik seçer. İsterseniz listeden Türk Telekom, Superonline, Vodafone, Kablonet, TurkNet, Millenicom, Netspeed veya GıbırNet seçebilirsiniz.
 * **Discord Korumasını Başlat / Durdur:** Korumayı tek tıkla açıp kapatır.
-* **Oyun veya site ekle:** İzinli alan adları listesini (`core/discord_whitelist.txt`) düzenler.
-* **Sorun giderme:** Sürücü, servis ve bağlantı sorunlarını kontrol eder.
-* **Ağ ve Discord'u onar:** DNS ve Discord önbelleğini temizleyip ağ ayarlarını tazeler.
-* **İnterneti optimize et:** Hız testi ve bağlantı iyileştirme araçlarını açar.
-* **DNS:** Cloudflare, Quad9, Google, AdGuard ve OpenDNS arasında seçim yapar veya en hızlı olanı otomatik belirler.
-* **Oyun Modu:** Oyun sırasında arka plan kontrollerini, bildirimleri ve kış efektini duraklatır.
-* **Alt seçenekler:** Kapatıldığında sistem tepsisine küçültme ve Windows ile otomatik başlatma ayarları.
+* **Oyun veya site ekle / Sorun giderme / Ağ ve Discord'u onar / İnterneti optimize et:** İzin listesi, durum kontrolü, DNS ve Discord önbellek temizliği ve hız araçları.
+* **DNS:** Cloudflare, Quad9, Google, AdGuard veya OpenDNS seçer, otomatik modda uygun olanı kullanır.
+* **Oyun Modu:** Oyun sırasında arka plan kontrollerini, bildirimleri ve kış efektini durdurur.
+* **Alt seçenekler:** Kapatıldığında sistem tepsisine küçültme ve Windows ile otomatik başlatma.
+
+### Oyun veya Site Ekle
+
+![Oyun veya Site Ekle](docs/siteler.png)
+
+* Üstte **Roblox**, **Twitch**, **Kick**, **Discord**, **Wattpad** ve **Pastebin** için tek tık ekleme/çıkarma kartları bulunur.
+* Metin kutusundan istediğiniz alan adını **Test** edip **Ekle** butonuyla listeye dahil edebilirsiniz.
+* **Dosya** butonu `core/discord_whitelist.txt` dosyasını doğrudan açar.
+
+### Sorun Giderme
+
+![Sorun Giderme](docs/sorun-giderme.png)
+
+* Koruma, İnternet gecikmesi, DNS, Discord ve sürücü servisi durumunu tek ekranda listeler.
+* Eksik durumlarda doğrudan **Aç** butonu çıkar; alttan **Yeniden test et** veya **Rapor** alınabilir.
+
+### Temalar ve Kış Efekti
+
+![Tema Menüsü](docs/temalar.png)
+
+* **Varsayılan**, **Yeşil**, **Kırmızı**, **Pembe**, **Mor**, **Siyah** ve **Kış** temaları arasından seçim yapılır.
+* **Kış efekti** anahtarıyla paneldeki kar efekti ayrıca açılıp kapatılabilir.
+
+### Hesap ve Kayıt
+
+![Kayıt Ekranı](docs/hesap.png)
+
+* Her cihazda tek hesap açılabilir. Giriş, kayıt ve kurtarma koduyla şifre sıfırlama buradan yapılır.
+* **Oku** bağlantısından koşullar ve toplanan sınırlı teknik veriler (kullanıcı adı, parola özeti, SHA-256 cihaz özeti, Windows sürümü, ISS, DNS tercihi ve anonim hata kaydı) görüntülenir.
 
 ### Kurulum ve Güncelleme
 
 ![Kurulum Sihirbazı](docs/kurulum.png)
 
-* **Klasör / Seç:** Programın kurulacağı konumu belirler.
-* **Kısayol ve açılış kutuları:** Masaüstü, Başlat Menüsü kısayollarını ve kurulum sonrası otomatik açılmayı ayarlar.
-* **Kaldır / Güncelle:** Mevcut kurulumu tespit eder. Güncelleme yapabilir veya uygulama, kısayollar, sürücü ve güvenlik duvarı kuralıyla birlikte kaldırabilir.
-
-### Hesap ve Giriş
-
-![Giriş Ekranı](docs/hesap.png)
-
-* Bilgisayar başına tek hesapla giriş, kayıt ve kurtarma koduyla şifre sıfırlama ekranıdır.
-* Kullanıcı oturumu ve aktif hesap bilgisi ana panelin sol alt köşesinde görünür.
-
-### Kullanım Koşulları ve KVKK
-
-![Kullanım Koşulları ve KVKK](docs/kvkk.png)
-
-* Kayıt sırasında toplanan sınırlı teknik verileri (kullanıcı adı, parola özeti, SHA-256 HWID, Windows sürümü, ISS, DNS tercihi ve anonim hata/ping kaydı) açıklar.
-* E-posta, kimlik bilgisi veya ham seri numarası toplanmaz. Ağ paketleri yerel cihazda filtrelenir.
+* Kurulum klasörünü, kısayolları ve kurulum sonrası otomatik açılmayı ayarlar.
+* Mevcut kurulumu otomatik algılar; güncelleme veya kaldırma işlemini tek ekrandan yapar.
 
 ## Kaynaktan Derleme
 
