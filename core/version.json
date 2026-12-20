@@ -4,9 +4,9 @@
   "mandatory": false,
   "title": "GoodbyeDPI Pro MAX - v0.6.5 Güncellemesi",
   "download_url": "https://raw.githubusercontent.com/iamflyingfish/GoodbyeDPIproMaX/main/GoodbyeDPI-ProMAX.zip",
-  "sha256": "EDF4F6A88AF1BB1E0D2C101F11039848B843D6703CE452F6DC23049E61618E84",
+  "sha256": "58FF3CB786A68D4807B3DA6AB28495F4F84E229D7DC252939E5D21EB3828D9F5",
   "setup_url": "https://raw.githubusercontent.com/iamflyingfish/GoodbyeDPIproMaX/main/ProMAX-Setup.exe",
-  "setup_sha256": "90F723AB60CFE09100E25275953F5D88C48B9CF10BEBE8D79B037AC25359A04A",
+  "setup_sha256": "312A0AD7C051363A93CC1B8A70DAF170739F7215E625DEC8D9F46BB6B7F7FF28",
   "changelog": [
     "Başka bir pencereye veya masaüstüne geçince kar efektinin donması düzeltildi.",
     "Güncelleme indirirken dosya ve kaynak kontrolü sıkılaştırıldı; kurulum ve kaldırma adımları daha güvenli hale getirildi.",

@@ -31281,13 +31281,14 @@ namespace GoodbyeDPIGUI
             }
             if (lines.Count == 0) lines.Add("Hata düzeltmeleri ve iyileştirmeler.");
 
-            int textW = contentW - 34;
+            int listMaxH = 216;
+            int textW = contentW - 36;
             List<int> lineHeights = new List<int>();
             int listContentH = 0;
             for (int pass = 0; pass < 2; pass++)
             {
                 lineHeights.Clear();
-                listContentH = 10;
+                listContentH = 11;
                 foreach (string l in lines)
                 {
                     Size sz = TextRenderer.MeasureText(l, fItem, new Size(textW, 0), TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix);
@@ -31295,11 +31296,11 @@ namespace GoodbyeDPIGUI
                     lineHeights.Add(h);
                     listContentH += h + 7;
                 }
-                listContentH += 3;
-                if (listContentH <= 164 || pass == 1) break;
-                textW -= SystemInformation.VerticalScrollBarWidth;
+                listContentH += 4;
+                if (listContentH <= listMaxH || pass == 1) break;
+                textW -= 12;
             }
-            int listH = Math.Min(listContentH, 164);
+            int listH = Math.Min(listContentH, listMaxH);
 
             int headerY = 18;
             int listY = 72;
@@ -31363,28 +31364,179 @@ namespace GoodbyeDPIGUI
             root.Controls.Add(btnClose);
 
             DoubleBufferedPanel list = new DoubleBufferedPanel();
-            list.Location = new Point(M + 1, listY + 1);
-            list.Size = new Size(contentW - 2, listH - 2);
+            list.Location = new Point(M + 2, listY + 2);
+            list.Size = new Size(contentW - 4, listH - 4);
             list.BackColor = tp.CardBg;
-            list.AutoScroll = listContentH > listH;
-            if (list.AutoScroll) list.AutoScrollMinSize = new Size(0, listContentH);
+            list.AutoScroll = false;
+
+            int viewH = list.Height;
+            int maxScroll = Math.Max(0, listContentH - viewH);
+            bool hasScrollbar = maxScroll > 0;
+            int scrollY = 0;
+            bool hoverScrollTrack = false;
+            bool draggingScroll = false;
+            int dragStartY = 0;
+            int dragStartScroll = 0;
+
+            Func<Rectangle> getThumbRect = delegate
+            {
+                int trackTop = 8;
+                int trackH = Math.Max(16, viewH - 16);
+                int thumbH = Math.Max(26, (int)Math.Round(trackH * ((double)viewH / Math.Max(viewH, listContentH))));
+                if (thumbH > trackH) thumbH = trackH;
+                int thumbY = trackTop + (maxScroll > 0 ? (int)Math.Round((trackH - thumbH) * ((double)scrollY / maxScroll)) : 0);
+                return new Rectangle(list.Width - 8, thumbY, 4, thumbH);
+            };
+            Action<int> setScrollY = delegate(int next)
+            {
+                if (!hasScrollbar) return;
+                if (next < 0) next = 0;
+                if (next > maxScroll) next = maxScroll;
+                if (next != scrollY)
+                {
+                    scrollY = next;
+                    list.Invalidate();
+                }
+            };
+
             list.Paint += delegate(object s, PaintEventArgs pe)
             {
                 Graphics g = pe.Graphics;
                 g.Clear(tp.CardBg);
                 g.SmoothingMode = SmoothingMode.AntiAlias;
-                int y = 9 + list.AutoScrollPosition.Y;
+                int y = 9 - scrollY;
+                int drawTextW = hasScrollbar ? Math.Max(80, list.Width - 38) : Math.Max(80, list.Width - 30);
                 for (int i = 0; i < lines.Count; i++)
                 {
                     int h = lineHeights[i];
-                    using (SolidBrush db = new SolidBrush(accent))
-                        g.FillEllipse(db, 12f, y + 6.5f, 4f, 4f);
-                    TextRenderer.DrawText(g, lines[i], fItem, new Rectangle(24, y, textW, h), tp.TextPrimary, TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix);
+                    if (y + h >= 0 && y <= viewH)
+                    {
+                        using (SolidBrush db = new SolidBrush(accent))
+                            g.FillEllipse(db, 11f, y + 6.5f, 4f, 4f);
+                        TextRenderer.DrawText(g, lines[i], fItem, new Rectangle(22, y, drawTextW, h), tp.TextPrimary, TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix);
+                    }
                     y += h + 7;
                 }
+
+                if (hasScrollbar)
+                {
+                    if (scrollY > 0)
+                    {
+                        Rectangle topFade = new Rectangle(0, 0, list.Width, 14);
+                        using (LinearGradientBrush fb = new LinearGradientBrush(topFade, tp.CardBg, Color.FromArgb(0, tp.CardBg), LinearGradientMode.Vertical))
+                            g.FillRectangle(fb, topFade);
+                    }
+                    if (scrollY < maxScroll)
+                    {
+                        Rectangle botFade = new Rectangle(0, viewH - 14, list.Width, 14);
+                        using (LinearGradientBrush fb = new LinearGradientBrush(botFade, Color.FromArgb(0, tp.CardBg), tp.CardBg, LinearGradientMode.Vertical))
+                            g.FillRectangle(fb, botFade);
+                    }
+
+                    int trackTop = 8;
+                    int trackH = Math.Max(16, viewH - 16);
+                    Color trackClr = MainForm.BlendOver(tp.CardBg, tp.BorderColor, (hoverScrollTrack || draggingScroll) ? 120 : 52);
+                    MainForm.DrawSmoothRoundedBox(g, list.Width - 8, trackTop, 4, trackH, 2f, trackClr, Color.Transparent, 0f);
+
+                    Rectangle thumb = getThumbRect();
+                    int thumbAlpha = draggingScroll ? 215 : (hoverScrollTrack ? 165 : 115);
+                    Color thumbClr = MainForm.BlendOver(tp.CardBg, tp.TextMuted, thumbAlpha);
+                    MainForm.DrawSmoothRoundedBox(g, thumb.X, thumb.Y, thumb.Width, thumb.Height, 2f, thumbClr, Color.Transparent, 0f);
+                }
             };
-            list.Scroll += delegate { list.Invalidate(); };
-            list.MouseWheel += delegate { list.Invalidate(); };
+
+            list.MouseDown += delegate(object s, MouseEventArgs me)
+            {
+                if (!hasScrollbar || me.Button != MouseButtons.Left) return;
+                if (me.X >= list.Width - 16)
+                {
+                    Rectangle thumb = getThumbRect();
+                    if (me.Y >= thumb.Y - 3 && me.Y <= thumb.Bottom + 3)
+                    {
+                        draggingScroll = true;
+                        dragStartY = me.Y;
+                        dragStartScroll = scrollY;
+                    }
+                    else
+                    {
+                        int trackTop = 8;
+                        int trackH = Math.Max(16, viewH - 16);
+                        int travel = Math.Max(1, trackH - thumb.Height);
+                        int targetThumbY = Math.Max(trackTop, Math.Min(trackTop + travel, me.Y - thumb.Height / 2));
+                        int targetScroll = (int)Math.Round(((double)(targetThumbY - trackTop) / travel) * maxScroll);
+                        setScrollY(targetScroll);
+                        draggingScroll = true;
+                        dragStartY = me.Y;
+                        dragStartScroll = scrollY;
+                    }
+                    list.Capture = true;
+                    list.Invalidate();
+                }
+            };
+            list.MouseMove += delegate(object s, MouseEventArgs me)
+            {
+                if (!hasScrollbar) return;
+                if (draggingScroll)
+                {
+                    Rectangle thumb = getThumbRect();
+                    int trackH = Math.Max(16, viewH - 16);
+                    int travel = Math.Max(1, trackH - thumb.Height);
+                    int deltaScroll = (int)Math.Round(((double)(me.Y - dragStartY) / travel) * maxScroll);
+                    setScrollY(dragStartScroll + deltaScroll);
+                    return;
+                }
+                bool overTrack = me.X >= list.Width - 16;
+                if (overTrack != hoverScrollTrack)
+                {
+                    hoverScrollTrack = overTrack;
+                    list.Cursor = overTrack ? Cursors.Hand : Cursors.Default;
+                    list.Invalidate();
+                }
+            };
+            list.MouseUp += delegate(object s, MouseEventArgs me)
+            {
+                if (draggingScroll)
+                {
+                    draggingScroll = false;
+                    list.Capture = false;
+                    list.Invalidate();
+                }
+            };
+            list.MouseLeave += delegate
+            {
+                if (!draggingScroll && hoverScrollTrack)
+                {
+                    hoverScrollTrack = false;
+                    list.Cursor = Cursors.Default;
+                    list.Invalidate();
+                }
+            };
+            MouseEventHandler wheelHandler = delegate(object s, MouseEventArgs me)
+            {
+                if (!hasScrollbar) return;
+                int step = Math.Max(26, Math.Abs(me.Delta) / 3);
+                setScrollY(scrollY + (me.Delta < 0 ? step : -step));
+            };
+            list.MouseWheel += wheelHandler;
+            this.MouseWheel += delegate(object s, MouseEventArgs me)
+            {
+                if (!hasScrollbar || list.IsDisposed) return;
+                Point pt = list.PointToClient(Cursor.Position);
+                if (!list.ClientRectangle.Contains(pt)) return;
+                if (list.Focused) return;
+                wheelHandler(s, me);
+            };
+            this.KeyPreview = true;
+            this.KeyDown += delegate(object s, KeyEventArgs ke)
+            {
+                if (!hasScrollbar || _isDownloading) return;
+                if (ke.KeyCode == Keys.Down) { setScrollY(scrollY + 26); ke.Handled = true; }
+                else if (ke.KeyCode == Keys.Up) { setScrollY(scrollY - 26); ke.Handled = true; }
+                else if (ke.KeyCode == Keys.PageDown) { setScrollY(scrollY + Math.Max(40, viewH - 28)); ke.Handled = true; }
+                else if (ke.KeyCode == Keys.PageUp) { setScrollY(scrollY - Math.Max(40, viewH - 28)); ke.Handled = true; }
+                else if (ke.KeyCode == Keys.Home) { setScrollY(0); ke.Handled = true; }
+                else if (ke.KeyCode == Keys.End) { setScrollY(maxScroll); ke.Handled = true; }
+            };
             root.Controls.Add(list);
 
             RoundedButton btnUpdate = new RoundedButton();
