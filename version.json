@@ -1,19 +1,17 @@
 {
-  "version": "0.6.3",
+  "version": "0.6.4",
   "min_supported_version": "0.6.0",
-  "mandatory": false,
-  "title": "GoodbyeDPI Pro MAX - v0.6.3 Güncellemesi",
+  "mandatory": true,
+  "title": "GoodbyeDPI Pro MAX - v0.6.4 Güncellemesi",
   "download_url": "https://raw.githubusercontent.com/iamflyingfish/GoodbyeDPIproMaX/main/GoodbyeDPI-ProMAX.zip",
-  "sha256": "01EC38AC827B5100A7669B8D77860E9D29F89B75049A9A00C859CB35288E5182",
-  "setup_url": "https://raw.githubusercontent.com/iamflyingfish/GoodbyeDPIproMaX/main/GoodbyeDPI_ProMAX_Setup.exe",
-  "setup_sha256": "B06A0DEDB745EAD6C9A7DCD5680BCF4B1E54A8143F47D1B1FBC0459A204E3D86",
+  "sha256": "A90D997926A491C31ADA793C731822729B80775C87E714D2334F7E420085126E",
+  "setup_url": "https://raw.githubusercontent.com/iamflyingfish/GoodbyeDPIproMaX/main/ProMAX-Setup.exe",
+  "setup_sha256": "9C66216A86CBA443F1A5B10AABEFB79E8AD4C27413CEE53837D265036254F0F8",
   "changelog": [
-    "Windows ile Otomatik Başlatma: Yönetici yetkisi nedeniyle Windows'un engellediği otomatik başlatma sorunu kökten çözüldü. Eski ayarı kullananlar açılışta otomatik olarak yeni sisteme geçirilir; uygulama kaldırıldığında bu kayıt da eksiksiz temizlenir.",
-    "14 Günlük Kesintisiz Oturum: Oturum süresi 3 günden 14 güne çıkarıldı. Oturum yenilemelerinin kaydedilmemesi hatası giderildi; simge durumunda (sessiz) açılışlarda da oturum artık arka planda otomatik tazeleniyor.",
-    "Yeni Açılış Animasyonu: Uygulama başlangıcına özel efektli açılış animasyonu eklendi.",
-    "Yenilenen Alt Panel ve Ayarlar: Oyun Modu kartı iyileştirildi; Kapatıldığında tepsiye küçült ve Windows ile otomatik başlat seçenekleri daha modern ve düzenli bir tasarımla yenilendi.",
-    "Temiz Alt Bar: Kullanıcı adı ve Çıkış alanı sadeleştirildi; sağ alt köşedeki imza by @anecdotFPS olarak güncellendi.",
-    "Ayar Yedeği: Yedekten geri yükleme yaparken artık tema ayarları da eksiksiz geri yükleniyor ve dosya formatı doğrulanıyor.",
-    "Genel Kararlılık: Koruma kapalıyken veya işlem sürerken F5 / hızlı duraklatmanın çift tetiklenmesi engellendi; domain test aracındaki metin işleme tutarsızlığı giderildi."
+    "Kış teması ve otomatik kış modu eklendi (tema menüsünden kapatılabilir).",
+    "Sistem tepsisinden açılış/kapanış animasyonları yumuşatıldı; 4 rastgele giriş animasyonu eklendi.",
+    "Güncelleme penceresi sadeleştirildi ve kurulum sihirbazı iyileştirildi.",
+    "Windows 11 ve antivirüs uyumluluğu artırıldı; güvenlik duvarı kuralları yerel COM arayüzüne taşındı.",
+    "Başlat menüsü Kaldır kısayolu, güvenli klasör temizliği ve güncelleme kararlılık hataları düzeltildi."
   ]
 }
