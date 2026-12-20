@@ -9,9 +9,9 @@
   "setup_sha256": "9C66216A86CBA443F1A5B10AABEFB79E8AD4C27413CEE53837D265036254F0F8",
   "changelog": [
     "Kış teması ve otomatik kış modu eklendi (tema menüsünden kapatılabilir).",
-    "Uygulama genelinde daha sade, kompakt ve anlaşılır bir yapıya geçildi; güncelleme ekranı ve kurulum sihirbazı iyileştirildi.",
+    "Uygulama genelinde daha sade, kompakt ve anlaşılır bir yapıya geçildi. Çoğu panel iyileştirildi.",
     "Tüm Windows sürümleri ve Windows Defender ile uyumluluk artırıldı; güvenlik duvarı entegrasyonu güçlendirildi.",
-    "Sistem tepsisinden açılış/kapanış geçişleri yumuşatıldı ve 4 farklı giriş animasyonu eklendi.",
+    "Sistem tepsisinden açılış/kapanış geçişleri yumuşatıldı ve 3 farklı yeni giriş animasyonu eklendi.",
     "Başlat menüsü Kaldır kısayolu, temiz kaldırma (klasör temizliği) ve güncelleme kararlılığı hataları giderildi."
   ]
 }
