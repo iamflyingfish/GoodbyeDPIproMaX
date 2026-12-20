@@ -32,9 +32,9 @@ using Microsoft.Win32;
 [assembly: AssemblyCulture("")]
 [assembly: ComVisible(false)]
 [assembly: Guid("2bfbe534-1f92-4c9e-a348-74c49c9835af")]
-[assembly: AssemblyVersion("0.6.4")]
-[assembly: AssemblyFileVersion("0.6.4")]
-[assembly: AssemblyInformationalVersion("0.6.4")]
+[assembly: AssemblyVersion("0.6.5")]
+[assembly: AssemblyFileVersion("0.6.5")]
+[assembly: AssemblyInformationalVersion("0.6.5")]
 [assembly: System.Resources.NeutralResourcesLanguage("tr-TR")]
 
 namespace GoodbyeDPIGUI
@@ -3416,8 +3416,7 @@ namespace GoodbyeDPIGUI
                 && !_isRevealingFromTray
                 && !_isHidingToTray
                 && this.Visible
-                && this.WindowState == FormWindowState.Normal
-                && Form.ActiveForm == this;
+                && this.WindowState == FormWindowState.Normal;
         }
 
         private void StartWinterTimerIfEligible()
@@ -11528,7 +11527,7 @@ namespace GoodbyeDPIGUI
                     }
                     catch {}
 
-                    try { AppTelemetry.SendHeartbeatAsync(true); } catch {}
+                    try { AppTelemetry.SendHeartbeatAsync(false); } catch {}
 
                     ThreadPool.QueueUserWorkItem(delegate(object voiceState)
                     {
@@ -15688,7 +15687,6 @@ namespace GoodbyeDPIGUI
         protected override void OnDeactivate(EventArgs e)
         {
             base.OnDeactivate(e);
-            if (_winterTimer != null && _winterTimer.Enabled) _winterTimer.Stop();
             if (_animTimer != null && _animTimer.Enabled && !_isPinging && !_isSmartBenchmarkRunning)
             {
                 _animTimer.Stop();
@@ -23428,6 +23426,15 @@ namespace GoodbyeDPIGUI
                 {
                     text = text.Replace(userProfile, @"C:\Users\<user>");
                 }
+                string activeToken = AppAuth.CurrentToken;
+                if (!string.IsNullOrEmpty(activeToken) && activeToken.Length > 8)
+                {
+                    text = text.Replace(activeToken, "<masked-token>");
+                }
+                text = Regex.Replace(text, @"(?i)(Bearer\s+)[A-Za-z0-9_\-\.=]+", "$1<masked>");
+                text = Regex.Replace(text, @"(?i)([?&](?:token|pass|password|hwid)=)[^&\s""']+", "$1<masked>");
+                text = Regex.Replace(text, @"(?i)(""(?:token|password|new_password|recovery_key|hwid|hwid_hash)""\s*:\s*"")[^""]*""", "$1<masked>\"");
+                text = Regex.Replace(text, @"\bPMX-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}\b", "PMX-****-****-****", RegexOptions.IgnoreCase);
             }
             catch {}
             return text;
@@ -24465,9 +24472,10 @@ namespace GoodbyeDPIGUI
                 if (string.IsNullOrEmpty(_txtReport.Text)) return;
                 using (SaveFileDialog dlg = new SaveFileDialog())
                 {
-                    dlg.Title = "Raporu Kaydet";
+                    dlg.Title = "Destek Paketini Kaydet";
+                    dlg.InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
                     dlg.Filter = "Metin Dosyası (*.txt)|*.txt";
-                    dlg.FileName = string.Format("GoodbyeDPI_Rapor_{0:yyyy-MM-dd_HH-mm}.txt", DateTime.Now);
+                    dlg.FileName = string.Format("ProMAX_Destek_{0:yyyy-MM-dd_HH-mm}.txt", DateTime.Now);
                     if (dlg.ShowDialog(this) == DialogResult.OK)
                     {
                         string safeText = AppLogger.SanitizePii(_txtReport.Text);
@@ -27427,10 +27435,11 @@ namespace GoodbyeDPIGUI
                 {
                     try { ServicePointManager.SecurityProtocol |= (SecurityProtocolType)3072 | (SecurityProtocolType)12288; } catch {}
 
-                    tempSetup = Path.Combine(Path.GetTempPath(), "ProMAX-Setup.exe");
+                    tempSetup = Path.Combine(Path.GetTempPath(), "ProMAX-Setup-" + Guid.NewGuid().ToString("N").Substring(0, 12) + ".exe");
                     string localSetup = Path.Combine(baseDir, "ProMAX-Setup.exe");
                     string setupUrl = DefaultSetupUrl;
                     string expectedSha = "";
+                    bool usedLocalSetup = File.Exists(localSetup);
 
                     try
                     {
@@ -27453,7 +27462,7 @@ namespace GoodbyeDPIGUI
                     }
                     catch {}
 
-                    if (File.Exists(localSetup))
+                    if (usedLocalSetup)
                     {
                         File.Copy(localSetup, tempSetup, true);
                     }
@@ -27469,10 +27478,16 @@ namespace GoodbyeDPIGUI
                         dreq.Timeout = 25000;
                         dreq.UserAgent = "GoodbyeDPI-ProMAX/" + UpdateManager.DisplayVersion;
                         using (HttpWebResponse dresp = (HttpWebResponse)dreq.GetResponse())
-                        using (Stream rs = dresp.GetResponseStream())
-                        using (FileStream outFs = File.Create(tempSetup))
                         {
-                            rs.CopyTo(outFs);
+                            if (dresp.ResponseUri == null || !UpdateManager.IsTrustedUpdateHost(dresp.ResponseUri.AbsoluteUri))
+                            {
+                                throw new InvalidOperationException("Kurulum indirme adresi güvenilir değil.");
+                            }
+                            using (Stream rs = dresp.GetResponseStream())
+                            using (FileStream outFs = File.Create(tempSetup))
+                            {
+                                rs.CopyTo(outFs);
+                            }
                         }
                     }
 
@@ -27486,10 +27501,26 @@ namespace GoodbyeDPIGUI
                         }
                     }
 
-                    if (!string.IsNullOrEmpty(expectedSha))
+                    string trimmedSha = (expectedSha ?? "").Trim();
+                    bool hasValidSha = trimmedSha.Length == 64;
+                    if (hasValidSha)
+                    {
+                        for (int i = 0; i < trimmedSha.Length; i++)
+                        {
+                            char c = trimmedSha[i];
+                            bool isHex = (c >= '0' && c <= '9') || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F');
+                            if (!isHex) { hasValidSha = false; break; }
+                        }
+                    }
+                    if (!usedLocalSetup && !hasValidSha)
+                    {
+                        try { File.Delete(tempSetup); } catch {}
+                        throw new InvalidOperationException("Kurulum paketi SHA-256 doğrulama bilgisi alınamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.");
+                    }
+                    if (hasValidSha)
                     {
                         string actualSha = ComputeSha256Hex(tempSetup);
-                        if (!string.Equals(actualSha, expectedSha.Trim(), StringComparison.OrdinalIgnoreCase))
+                        if (!string.Equals(actualSha, trimmedSha, StringComparison.OrdinalIgnoreCase))
                         {
                             try { File.Delete(tempSetup); } catch {}
                             throw new InvalidOperationException("Kurulum dosyası SHA-256 doğrulamasından geçemedi.");
@@ -27682,7 +27713,7 @@ namespace GoodbyeDPIGUI
                     baseUrl,
                     sep,
                     Uri.EscapeDataString(deviceId ?? "unknown"),
-                    Uri.EscapeDataString(ver ?? "0.6.4"),
+                    Uri.EscapeDataString(ver ?? "0.6.5"),
                     Uri.EscapeDataString(isp ?? "Bilinmiyor"),
                     Uri.EscapeDataString(os ?? "Windows"),
                     Uri.EscapeDataString(dns ?? "Otomatik"),
@@ -27725,7 +27756,7 @@ namespace GoodbyeDPIGUI
                     DateTime now = DateTime.UtcNow;
                     lock (_syncLock)
                     {
-                        double minCooldownMinutes = force ? 1.0 : 60.0;
+                        double minCooldownMinutes = force ? 5.0 : 60.0;
                         if ((now - _lastHeartbeatUtc).TotalMinutes < minCooldownMinutes) return;
                         _lastHeartbeatUtc = now;
                     }
@@ -27735,7 +27766,7 @@ namespace GoodbyeDPIGUI
                     string requestUrl = string.Format("{0}?id={1}&v={2}&isp={3}&os={4}&dns={5}&ms={6}&err={7}&hwid={8}",
                         HeartbeatEndpointUrl,
                         Uri.EscapeDataString(deviceId ?? "unknown"),
-                        Uri.EscapeDataString(ver ?? "0.6.4"),
+                        Uri.EscapeDataString(ver ?? "0.6.5"),
                         Uri.EscapeDataString(isp ?? "Bilinmiyor"),
                         Uri.EscapeDataString(os ?? "Windows"),
                         Uri.EscapeDataString(dns ?? "Otomatik"),
@@ -27882,7 +27913,7 @@ namespace GoodbyeDPIGUI
                     sb.Append("\"profile\":\"").Append(EscapeJsonString(profile ?? "Standart")).Append("\",");
                     sb.Append("\"dns\":\"").Append(EscapeJsonString(dns ?? "Otomatik")).Append("\",");
                     sb.Append("\"ping_ms\":").Append(dnsPing).Append(",");
-                    sb.Append("\"version\":\"").Append(EscapeJsonString(ver ?? "0.6.4")).Append("\",");
+                    sb.Append("\"version\":\"").Append(EscapeJsonString(ver ?? "0.6.5")).Append("\",");
                     sb.Append("\"os\":\"").Append(EscapeJsonString(os ?? "Windows")).Append("\",");
                     sb.Append("\"details\":").Append(string.IsNullOrEmpty(details) ? "null" : "\"" + EscapeJsonString(details) + "\"");
                     sb.Append("}");
@@ -27924,7 +27955,7 @@ namespace GoodbyeDPIGUI
                                 Uri.EscapeDataString(profile ?? "Standart"),
                                 Uri.EscapeDataString(dns ?? "Otomatik"),
                                 dnsPing.ToString(),
-                                Uri.EscapeDataString(ver ?? "0.6.4"),
+                                Uri.EscapeDataString(ver ?? "0.6.5"),
                                 Uri.EscapeDataString(os ?? "Windows"));
 
                             HttpWebRequest getReq = (HttpWebRequest)WebRequest.Create(fallbackUrl);
@@ -28344,11 +28375,29 @@ namespace GoodbyeDPIGUI
             }
         }
 
+        private const double VerifyCacheHours = 24.0;
+
         public static int VerifySessionOnline(out string banReason)
         {
             banReason = null;
-            string token = CurrentToken;
+            string token;
+            DateTime lastVerified;
+            lock (_authLock)
+            {
+                token = _currentToken;
+                lastVerified = _lastVerifiedUtc;
+            }
             if (string.IsNullOrEmpty(token)) return 401;
+
+            if (lastVerified != DateTime.MinValue)
+            {
+                double elapsedHours = (DateTime.UtcNow - lastVerified).TotalHours;
+                if (elapsedHours >= 0.0 && elapsedHours < VerifyCacheHours)
+                {
+                    return 200;
+                }
+            }
+
             try
             {
                 ServicePointManager.SecurityProtocol |= (SecurityProtocolType)3072 | (SecurityProtocolType)12288;
@@ -28385,7 +28434,13 @@ namespace GoodbyeDPIGUI
             {
                 using (HttpWebResponse errResp = wex.Response as HttpWebResponse)
                 {
+                    // Fail-open on timeout / network error: keep local cached session quietly.
                     if (errResp == null) return 0;
+
+                    int code = (int)errResp.StatusCode;
+                    // Fail-open on quota / rate-limit (429) or server errors (5xx).
+                    if (code == 429 || code >= 500) return code;
+
                     string body = "";
                     try
                     {
@@ -28413,11 +28468,12 @@ namespace GoodbyeDPIGUI
                         ClearSession();
                         return 401;
                     }
-                    return (int)errResp.StatusCode;
+                    return code;
                 }
             }
             catch
             {
+                // Fail-open on unexpected errors.
                 return 0;
             }
         }
@@ -29638,7 +29694,7 @@ namespace GoodbyeDPIGUI
 
         public static string FormatVersion(Version v)
         {
-            if (v == null) return "0.6.4";
+            if (v == null) return "0.6.5";
             if (v.Revision > 0)
                 return string.Format("{0}.{1}.{2}.{3}", v.Major, v.Minor, v.Build >= 0 ? v.Build : 0, v.Revision);
             int build = v.Build >= 0 ? v.Build : 0;
@@ -29923,7 +29979,7 @@ namespace GoodbyeDPIGUI
                 using (Stream respStream = resp.GetResponseStream())
                 using (StreamReader sr = new StreamReader(respStream, Encoding.UTF8))
                 {
-                    if (resp.ResponseUri == null || !string.Equals(resp.ResponseUri.Scheme, Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase)) return null;
+                    if (resp.ResponseUri == null || !IsTrustedUpdateHost(resp.ResponseUri.AbsoluteUri)) return null;
                     return sr.ReadToEnd();
                 }
             }

@@ -260,14 +260,14 @@ fn build_string_pair(key: &str, val: &str) -> Vec<u8> {
 }
 
 fn build_version_info_blob() -> Vec<u8> {
-    // VS_FIXEDFILEINFO (52 bytes) for 0.6.4.0
+    // VS_FIXEDFILEINFO (52 bytes) for 0.6.5.0
     let mut ffi = Vec::with_capacity(52);
     ffi.extend_from_slice(&0xFEEF_04BDu32.to_le_bytes()); // dwSignature
     ffi.extend_from_slice(&0x0001_0000u32.to_le_bytes()); // dwStrucVersion
     ffi.extend_from_slice(&0x0000_0006u32.to_le_bytes()); // dwFileVersionMS (0.6)
-    ffi.extend_from_slice(&0x0004_0000u32.to_le_bytes()); // dwFileVersionLS (4.0)
+    ffi.extend_from_slice(&0x0005_0000u32.to_le_bytes()); // dwFileVersionLS (5.0)
     ffi.extend_from_slice(&0x0000_0006u32.to_le_bytes()); // dwProductVersionMS (0.6)
-    ffi.extend_from_slice(&0x0004_0000u32.to_le_bytes()); // dwProductVersionLS (4.0)
+    ffi.extend_from_slice(&0x0005_0000u32.to_le_bytes()); // dwProductVersionLS (5.0)
     ffi.extend_from_slice(&0x0000_003Fu32.to_le_bytes()); // dwFileFlagsMask
     ffi.extend_from_slice(&0x0000_0000u32.to_le_bytes()); // dwFileFlags
     ffi.extend_from_slice(&0x0004_0004u32.to_le_bytes()); // dwFileOS (VOS_NT_WINDOWS32)
@@ -279,12 +279,12 @@ fn build_version_info_blob() -> Vec<u8> {
     let strings = vec![
         build_string_pair("CompanyName", "GoodbyeDPI Turkey Project"),
         build_string_pair("FileDescription", "GoodbyeDPI Pro MAX Kurulum"),
-        build_string_pair("FileVersion", "0.6.4.0"),
+        build_string_pair("FileVersion", "0.6.5.0"),
         build_string_pair("InternalName", "ProMAX-Setup"),
         build_string_pair("LegalCopyright", "Copyright (c) 2026 GoodbyeDPI Turkey"),
         build_string_pair("OriginalFilename", "ProMAX-Setup.exe"),
         build_string_pair("ProductName", "GoodbyeDPI Pro MAX"),
-        build_string_pair("ProductVersion", "0.6.4.0"),
+        build_string_pair("ProductVersion", "0.6.5.0"),
     ];
     let st = build_ver_block("040904B0", &[], 1, &strings);
     let sfi = build_ver_block("StringFileInfo", &[], 1, &[st]);

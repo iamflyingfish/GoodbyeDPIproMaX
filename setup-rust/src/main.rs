@@ -17,7 +17,7 @@ use win32::*;
 
 static PAYLOAD_ZIP: &[u8] = include_bytes!("../payload_store.bin");
 
-const APP_VERSION: &str = "0.6.4";
+const APP_VERSION: &str = "0.6.5";
 const MIN_FREE_DISK_BYTES: u64 = 50 * 1024 * 1024;
 
 // Sleek compact horizontal layout (96 DPI logical pixels)
@@ -217,16 +217,21 @@ fn common_start_menu_dir() -> PathBuf {
     PathBuf::from(prog_data).join("Microsoft\\Windows\\Start Menu\\Programs\\GoodbyeDPI Pro MAX")
 }
 
+fn system32_exe(name: &str) -> PathBuf {
+    let root = env::var("SystemRoot").unwrap_or_else(|_| "C:\\Windows".to_string());
+    PathBuf::from(root).join("System32").join(name)
+}
+
 fn stop_existing_processes_and_driver() {
     const CREATE_NO_WINDOW: u32 = 0x08000000;
     for proc_img in ["GoodbyeDPI_ProMAX.exe", "goodbyedpi.exe"] {
-        let _ = Command::new("taskkill.exe")
+        let _ = Command::new(system32_exe("taskkill.exe"))
             .args(["/F", "/IM", proc_img])
             .creation_flags(CREATE_NO_WINDOW)
             .status();
     }
     for sc_arg in [["stop", "WinDivert"], ["delete", "WinDivert"]] {
-        let _ = Command::new("sc.exe")
+        let _ = Command::new(system32_exe("sc.exe"))
             .args(sc_arg)
             .creation_flags(CREATE_NO_WINDOW)
             .status();
@@ -610,6 +615,50 @@ fn schedule_locked_files_for_reboot(dir: &Path) {
     unsafe { MoveFileExW(w_dir.as_ptr(), null_mut(), MOVEFILE_DELAY_UNTIL_REBOOT); }
 }
 
+fn is_safe_uninstall_dir(target_path: &Path) -> bool {
+    if !target_path.exists() || target_path.parent().is_none() {
+        return false;
+    }
+    let key = normalize_win_path_key(&target_path.to_string_lossy());
+    if key.len() <= 3 {
+        return false;
+    }
+    if target_path.join("GoodbyeDPI_GUI.cs").exists() || target_path.join("compile_promax.ps1").exists() {
+        return false;
+    }
+    let sys_root = normalize_win_path_key(&env::var("SystemRoot").unwrap_or_else(|_| "C:\\Windows".to_string()));
+    if key == sys_root || key.starts_with(&format!("{}\\", sys_root)) {
+        return false;
+    }
+    for env_name in ["ProgramFiles", "ProgramFiles(x86)", "ProgramData", "USERPROFILE", "PUBLIC", "APPDATA", "LOCALAPPDATA"] {
+        if let Ok(val) = env::var(env_name) {
+            let ek = normalize_win_path_key(&val);
+            if !ek.is_empty() && (key == ek || ek.starts_with(&format!("{}\\", key))) {
+                return false;
+            }
+        }
+    }
+    let temp_key = normalize_win_path_key(&env::temp_dir().to_string_lossy());
+    if !temp_key.is_empty() && (key == temp_key || temp_key.starts_with(&format!("{}\\", key))) {
+        return false;
+    }
+    let dir_name = target_path.file_name().and_then(|s| s.to_str()).unwrap_or("").to_ascii_lowercase();
+    let protected = matches!(
+        dir_name.as_str(),
+        "" | "desktop" | "downloads" | "documents" | "belgeler" | "music" | "pictures" | "videos"
+            | "onedrive" | "program files" | "program files (x86)" | "programdata"
+            | "windows" | "system32" | "syswow64" | "users" | "public" | "appdata"
+            | "local" | "roaming" | "temp"
+    );
+    if protected {
+        return false;
+    }
+    target_path.join("GoodbyeDPI_ProMAX.exe").exists()
+        || target_path.join("ProMAX-Setup.exe").exists()
+        || dir_name.contains("goodbyedpi")
+        || dir_name.contains("promax")
+}
+
 fn do_uninstall(target_dir: &str, wipe_settings: bool, mut on_progress: impl FnMut(i32, &str)) -> bool {
     const CREATE_NO_WINDOW: u32 = 0x08000000;
     on_progress(18, "Durduruluyor...");
@@ -619,13 +668,13 @@ fn do_uninstall(target_dir: &str, wipe_settings: bool, mut on_progress: impl FnM
     let _ = fs::remove_file(common_desktop_dir().join("GoodbyeDPI Pro MAX.lnk"));
     let _ = fs::remove_dir_all(common_start_menu_dir());
 
-    let _ = Command::new("schtasks.exe")
+    let _ = Command::new(system32_exe("schtasks.exe"))
         .args(["/delete", "/tn", "GoodbyeDPI Pro MAX", "/f"])
         .creation_flags(CREATE_NO_WINDOW)
         .status();
 
     on_progress(58, "Güvenlik duvarı temizleniyor...");
-    let _ = Command::new("netsh.exe")
+    let _ = Command::new(system32_exe("netsh.exe"))
         .args(["advfirewall", "firewall", "delete", "rule", "name=GoodbyeDPI_ProMAX_Discord_QUIC_Block"])
         .creation_flags(CREATE_NO_WINDOW)
         .status();
@@ -660,19 +709,24 @@ fn do_uninstall(target_dir: &str, wipe_settings: bool, mut on_progress: impl FnM
     let target_path = Path::new(target_dir);
     let mut fully_removed = true;
     if target_path.exists() {
-        fully_removed = false;
-        for attempt in 0..5 {
-            if fs::remove_dir_all(target_path).is_ok() || !target_path.exists() {
-                fully_removed = true;
-                break;
+        if !is_safe_uninstall_dir(target_path) {
+            write_error_log(target_dir, "Güvenli olmayan kaldırma dizini reddedildi.");
+            fully_removed = false;
+        } else {
+            fully_removed = false;
+            for attempt in 0..5 {
+                if fs::remove_dir_all(target_path).is_ok() || !target_path.exists() {
+                    fully_removed = true;
+                    break;
+                }
+                if attempt == 1 {
+                    stop_existing_processes_and_driver();
+                }
+                thread::sleep(std::time::Duration::from_millis(250));
             }
-            if attempt == 1 {
-                stop_existing_processes_and_driver();
+            if !fully_removed {
+                schedule_locked_files_for_reboot(target_path);
             }
-            thread::sleep(std::time::Duration::from_millis(250));
-        }
-        if !fully_removed {
-            schedule_locked_files_for_reboot(target_path);
         }
     }
 
@@ -909,7 +963,10 @@ fn colorref_blend(bg_argb: u32, fg_cref: u32, t: f32) -> u32 {
 }
 
 unsafe fn paint_window(hwnd: HWND) {
-    let st = state().lock().unwrap().clone_view();
+    let st = match state().lock() {
+        Ok(g) => g.clone_view(),
+        Err(poisoned) => poisoned.into_inner().clone_view(),
+    };
     let dpi = st.dpi.max(96);
     let pal = Palette::for_theme(st.is_dark);
 
