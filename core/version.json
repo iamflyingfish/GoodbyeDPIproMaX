@@ -1,17 +1,16 @@
 {
-  "version": "0.6.4",
+  "version": "0.6.5",
   "min_supported_version": "0.6.0",
-  "mandatory": false,
-  "title": "GoodbyeDPI Pro MAX - v0.6.4 Güncellemesi",
+  "mandatory": true,
+  "title": "GoodbyeDPI Pro MAX - v0.6.5 Güncellemesi",
   "download_url": "https://raw.githubusercontent.com/iamflyingfish/GoodbyeDPIproMaX/main/GoodbyeDPI-ProMAX.zip",
-  "sha256": "A90D997926A491C31ADA793C731822729B80775C87E714D2334F7E420085126E",
+  "sha256": "EDF4F6A88AF1BB1E0D2C101F11039848B843D6703CE452F6DC23049E61618E84",
   "setup_url": "https://raw.githubusercontent.com/iamflyingfish/GoodbyeDPIproMaX/main/ProMAX-Setup.exe",
-  "setup_sha256": "9C66216A86CBA443F1A5B10AABEFB79E8AD4C27413CEE53837D265036254F0F8",
+  "setup_sha256": "90F723AB60CFE09100E25275953F5D88C48B9CF10BEBE8D79B037AC25359A04A",
   "changelog": [
-    "Kış teması ve otomatik kış modu eklendi (tema menüsünden kapatılabilir).",
-    "Uygulama genelinde daha sade, kompakt ve anlaşılır bir yapıya geçildi. Çoğu panel iyileştirildi.",
-    "Tüm Windows sürümleri ve Windows Defender ile uyumluluk artırıldı; güvenlik duvarı entegrasyonu güçlendirildi.",
-    "Sistem tepsisinden açılış/kapanış geçişleri yumuşatıldı ve 3 farklı yeni giriş animasyonu eklendi.",
-    "Başlat menüsü Kaldır kısayolu, temiz kaldırma (klasör temizliği) ve güncelleme kararlılığı hataları giderildi."
+    "Başka bir pencereye veya masaüstüne geçince kar efektinin donması düzeltildi.",
+    "Güncelleme indirirken dosya ve kaynak kontrolü sıkılaştırıldı; kurulum ve kaldırma adımları daha güvenli hale getirildi.",
+    "Sunucu yoğunluğunda veya bağlantı sorunlarında programın takılmadan çalışması sağlandı; kurulum ekranındaki nadir donma çözüldü.",
+    "Destek logları artık doğrudan masaüstüne kaydedilebiliyor ve içindeki özel bilgiler otomatik gizleniyor."
   ]
 }
