@@ -1,31 +1,31 @@
 # Pro MAX
 
-Windows için [GoodbyeDPI](https://github.com/ValdikSS/GoodbyeDPI) ve [WinDivert](https://github.com/basil00/WinDivert) üzerine kurulu masaüstü aracı (`v0.6.4`). Türkiye'deki ISS'lerde Discord ve erişim sorunu yaşanan siteler için hazır profil, DNS ve onarım araçları sunar.
+Discord ve erişim sorunu yaşanan siteler için Windows uygulaması. [GoodbyeDPI](https://github.com/ValdikSS/GoodbyeDPI) ve [WinDivert](https://github.com/basil00/WinDivert) üzerine kurulu, komut satırı gerektirmeyen tek bir panel.
 
 ## İndirme
 
-* [ProMAX-Setup.exe](https://github.com/iamflyingfish/GoodbyeDPIproMaX/releases/latest/download/ProMAX-Setup.exe) (kurulum, önerilen)
-* [GoodbyeDPI-ProMAX.zip](https://github.com/iamflyingfish/GoodbyeDPIproMaX/releases/latest/download/GoodbyeDPI-ProMAX.zip) (taşınabilir)
-* [Releases](https://github.com/iamflyingfish/GoodbyeDPIproMaX/releases/latest) · [SHA256SUMS.txt](https://github.com/iamflyingfish/GoodbyeDPIproMaX/releases/latest/download/SHA256SUMS.txt)
+<a href="https://github.com/iamflyingfish/GoodbyeDPIproMaX/releases/latest/download/ProMAX-Setup.exe"><img src="docs/dl-setup.svg" width="276" height="54" alt="ProMAX-Setup.exe indir"></a>&nbsp;&nbsp;<a href="https://github.com/iamflyingfish/GoodbyeDPIproMaX/releases/latest/download/GoodbyeDPI-ProMAX.zip"><img src="docs/dl-zip.svg" width="224" height="54" alt="Taşınabilir ZIP indir"></a>
 
-Windows 10/11 (x64), yönetici izni gerekir. `WinDivert64.sys` imzalıdır; EXE dosyaları imzasız olduğu için SmartScreen uyarı verebilir.
+<sub>Windows 10/11 (64-bit) ve yönetici izni gerekir · <a href="https://github.com/iamflyingfish/GoodbyeDPIproMaX/releases/latest">Tüm sürümler</a> · <a href="https://github.com/iamflyingfish/GoodbyeDPIproMaX/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a></sub>
+
+> `WinDivert64.sys` imzalıdır. EXE dosyaları henüz imzasız olduğu için açarken SmartScreen uyarısı çıkabilir. Dosyayı yukarıdaki `SHA256SUMS.txt` ile kontrol edebilirsiniz.
 
 ## Arayüz
 
 | Ana Panel | Oyun veya site ekle |
 | :---: | :---: |
 | <img src="docs/panel.png" width="320" alt="Ana Panel"> | <img src="docs/siteler.png" width="320" alt="Oyun veya site ekle"> |
-| ISS profili (otomatik veya manuel), başlat/durdur, DNS seçimi, Oyun Modu, tepsi ve otomatik başlatma ayarları. | Roblox, Twitch, Kick, Discord, Wattpad ve Pastebin için tek tık seçim, özel alan adı Test/Ekle ve whitelist dosyası. |
+| ISS profili, başlat/durdur, DNS seçimi, Oyun Modu ve başlangıç ayarları tek ekranda. | Roblox, Twitch, Kick, Discord, Wattpad ve Pastebin için tek tık ekleme. İstersen kendi adresini test edip ekleyebilirsin. |
 
 | Sorun giderme | Temalar ve kış efekti |
 | :---: | :---: |
 | <img src="docs/sorun-giderme.png" width="320" alt="Sorun giderme"> | <img src="docs/temalar.png" width="220" alt="Tema menüsü"> |
-| Koruma, İnternet gecikmesi, DNS, Discord ve servis kontrolü; tek tık **Aç**, **Yeniden test et** ve **Rapor**. | 7 tema seçeneği ve bağımsız **Kış efekti** açma/kapama anahtarı. |
+| Koruma, internet gecikmesi, DNS, Discord ve servis durumunu kontrol eder. Tek tıkla açılır, yeniden test edilir ya da rapor alınır. | 7 farklı tema ve ayrıca açılıp kapatılabilen **Kış efekti**. |
 
 | Hesap ve kayıt | Kurulum ve güncelleme |
 | :---: | :---: |
 | <img src="docs/hesap.png" width="280" alt="Kayıt ekranı"> | <img src="docs/kurulum.png" width="320" alt="Kurulum sihirbazı"> |
-| Cihaz başına tek hesap, giriş/kayıt ve kurtarma koduyla sıfırlama. **Oku** altında koşullar ve gizlilik notu. | Klasör, kısayol ve açılış seçenekleri. Mevcut kurulumu algılar; güncelleme veya kaldırma tek ekrandan yapılır. |
+| Her cihazda tek hesap. Giriş, kayıt ve kurtarma koduyla şifre sıfırlama buradan yapılır. Koşullar ve gizlilik notu **Oku** altında. | Klasör, kısayol ve açılış ayarları. Kurulu sürümü kendi bulur, güncelleme ve kaldırma tek ekrandan biter. |
 
 ## Kaynaktan Derleme
 
@@ -38,4 +38,4 @@ powershell -ExecutionPolicy Bypass -File compile_setup.ps1
 
 ## Lisans
 
-[MIT](LICENSE) · Kullanılan bileşenler: [GoodbyeDPI](https://github.com/ValdikSS/GoodbyeDPI) (ValdikSS, Apache 2.0), [WinDivert](https://github.com/basil00/WinDivert) (basil00, LGPLv3/GPLv2).
+[MIT](LICENSE) · [GoodbyeDPI](https://github.com/ValdikSS/GoodbyeDPI) (ValdikSS, Apache 2.0) · [WinDivert](https://github.com/basil00/WinDivert) (basil00, LGPLv3/GPLv2)
