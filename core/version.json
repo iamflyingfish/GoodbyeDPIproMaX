@@ -8,9 +8,9 @@
   "setup_url": "https://raw.githubusercontent.com/iamflyingfish/GoodbyeDPIproMaX/main/ProMAX-Setup.exe",
   "setup_sha256": "9066E2FB2D89A0C7B1F03BDE46D58325E1362395231AFB9FCAB64760B6C662DB",
   "changelog": [
-    "Kurulum aracı Windows 11 uyumluluğu için Inno Setup 6'ya taşındı; açılışta öne gelme ve eski kurulumdan geçiş düzeltildi.",
-    "Üst ping rozeti artık Avrupa ses gecikmesini tahmin ediyor; fareyle üzerine gelince Cloudflare Gateway değeri de görünüyor.",
-    "Etkileşimli olmayan açılış oturumlarında oluşan hesap penceresi çökmesi giderildi.",
-    "Antivirüs güncelleme kopyalamasını engellediğinde artık açık bir uyarı ve yönlendirme gösteriliyor."
+    "Yeni kurulum aracına geçildi, açılışta pencerenin arkada kalması düzeltildi.",
+    "Üstteki ping göstergesi artık Discord ses gecikmesine daha yakın bir değer gösteriyor.",
+    "Bilgisayar açılışında nadir görülen çökme sorunu çözüldü.",
+    "Antivirüs güncellemeyi engellerse artık sebebini açıkça söylüyor."
   ]
 }
