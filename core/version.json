@@ -1,16 +1,16 @@
 {
-  "version": "0.6.5",
+  "version": "0.6.6",
   "min_supported_version": "0.6.0",
   "mandatory": false,
-  "title": "GoodbyeDPI Pro MAX - v0.6.5 Güncellemesi",
+  "title": "GoodbyeDPI Pro MAX - v0.6.6 Güncellemesi",
   "download_url": "https://raw.githubusercontent.com/iamflyingfish/GoodbyeDPIproMaX/main/GoodbyeDPI-ProMAX.zip",
-  "sha256": "58FF3CB786A68D4807B3DA6AB28495F4F84E229D7DC252939E5D21EB3828D9F5",
+  "sha256": "B903438FE6B80A53B1C60A0F1E71CF5B54B6F8E0330FBCDDB118354D7E85B883",
   "setup_url": "https://raw.githubusercontent.com/iamflyingfish/GoodbyeDPIproMaX/main/ProMAX-Setup.exe",
-  "setup_sha256": "312A0AD7C051363A93CC1B8A70DAF170739F7215E625DEC8D9F46BB6B7F7FF28",
+  "setup_sha256": "9066E2FB2D89A0C7B1F03BDE46D58325E1362395231AFB9FCAB64760B6C662DB",
   "changelog": [
-    "Başka bir pencereye veya masaüstüne geçince kar efektinin donması düzeltildi.",
-    "Güncelleme indirirken dosya ve kaynak kontrolü sıkılaştırıldı; kurulum ve kaldırma adımları daha güvenli hale getirildi.",
-    "Sunucu yoğunluğunda veya bağlantı sorunlarında programın takılmadan çalışması sağlandı; kurulum ekranındaki nadir donma çözüldü.",
-    "Destek logları artık doğrudan masaüstüne kaydedilebiliyor ve içindeki özel bilgiler otomatik gizleniyor."
+    "Kurulum aracı Windows 11 uyumluluğu için Inno Setup 6'ya taşındı; açılışta öne gelme ve eski kurulumdan geçiş düzeltildi.",
+    "Üst ping rozeti artık Avrupa ses gecikmesini tahmin ediyor; fareyle üzerine gelince Cloudflare Gateway değeri de görünüyor.",
+    "Etkileşimli olmayan açılış oturumlarında oluşan hesap penceresi çökmesi giderildi.",
+    "Antivirüs güncelleme kopyalamasını engellediğinde artık açık bir uyarı ve yönlendirme gösteriliyor."
   ]
 }

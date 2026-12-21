@@ -1,6 +1,6 @@
 [package]
 name = "promax_core"
-version = "0.6.5"
+version = "0.6.6"
 edition = "2021"
 authors = ["GoodbyeDPI Pro MAX"]
 description = "High-performance zero-allocation Rust DPI manipulation engine for GoodbyeDPI Pro MAX"

@@ -32,9 +32,9 @@ using Microsoft.Win32;
 [assembly: AssemblyCulture("")]
 [assembly: ComVisible(false)]
 [assembly: Guid("2bfbe534-1f92-4c9e-a348-74c49c9835af")]
-[assembly: AssemblyVersion("0.6.5")]
-[assembly: AssemblyFileVersion("0.6.5")]
-[assembly: AssemblyInformationalVersion("0.6.5")]
+[assembly: AssemblyVersion("0.6.6")]
+[assembly: AssemblyFileVersion("0.6.6")]
+[assembly: AssemblyInformationalVersion("0.6.6")]
 [assembly: System.Resources.NeutralResourcesLanguage("tr-TR")]
 
 namespace GoodbyeDPIGUI
@@ -2015,6 +2015,7 @@ namespace GoodbyeDPIGUI
         }
 
         private string _pingMs = "--";
+        private string _gatewayPingMs = "--";
         private volatile bool _isPinging = false;
         private bool _isPingHovered = false;
         private bool _isPillHovered = false;
@@ -2134,6 +2135,7 @@ namespace GoodbyeDPIGUI
         private bool _isJustUpdated = false;
         private bool _wizardPending = false;
         private bool _isUpdateFailed = false;
+        private string _lastUpdateErrorDetails = null;
         private bool _startMinimized = false;
         private IntroOverlayPanel _introOverlay = null;
         private bool _introPlayedOnce = false;
@@ -2674,7 +2676,7 @@ namespace GoodbyeDPIGUI
                 "",
                 Color.FromArgb(56, 189, 248),
                 "-5 -p -q --auto-ttl --allow-no-sni --blacklist \"{0}\"",
-                "66.22.244.2"
+                "162.159.135.234"
             ));
 
             _profiles.Add(new IspProfile(
@@ -2684,7 +2686,7 @@ namespace GoodbyeDPIGUI
                 "",
                 Color.FromArgb(245, 158, 11),
                 "-5 -q --wrong-chksum --max-payload 1200 --auto-ttl --allow-no-sni --blacklist \"{0}\"",
-                "66.22.244.2"
+                "162.159.135.234"
             ));
 
             _profiles.Add(new IspProfile(
@@ -2694,7 +2696,7 @@ namespace GoodbyeDPIGUI
                 "",
                 Color.FromArgb(239, 68, 68),
                 "-9 -q --auto-ttl 1-4-10 --max-payload 1200 --allow-no-sni --blacklist \"{0}\"",
-                "66.22.244.1"
+                "162.159.130.234"
             ));
 
             _profiles.Add(new IspProfile(
@@ -2704,7 +2706,7 @@ namespace GoodbyeDPIGUI
                 "",
                 Color.FromArgb(14, 165, 233),
                 "-1 -q --native-frag --max-payload 1200 --auto-ttl --allow-no-sni --blacklist \"{0}\"",
-                "66.22.244.1"
+                "162.159.130.234"
             ));
 
             _profiles.Add(new IspProfile(
@@ -2714,7 +2716,7 @@ namespace GoodbyeDPIGUI
                 "",
                 Color.FromArgb(16, 185, 129),
                 "-1 -q -p --auto-ttl --allow-no-sni --blacklist \"{0}\"",
-                "66.22.244.2"
+                "162.159.135.234"
             ));
 
             _profiles.Add(new IspProfile(
@@ -2724,7 +2726,7 @@ namespace GoodbyeDPIGUI
                 "",
                 Color.FromArgb(249, 115, 22),
                 "-5 -q --auto-ttl --max-payload 1200 --allow-no-sni --blacklist \"{0}\"",
-                "66.22.244.1"
+                "162.159.130.234"
             ));
 
             _profiles.Add(new IspProfile(
@@ -2734,7 +2736,7 @@ namespace GoodbyeDPIGUI
                 "",
                 Color.FromArgb(59, 130, 246),
                 "-9 -q --native-frag --auto-ttl --allow-no-sni --blacklist \"{0}\"",
-                "66.22.244.2"
+                "162.159.135.234"
             ));
 
             _profiles.Add(new IspProfile(
@@ -2744,7 +2746,7 @@ namespace GoodbyeDPIGUI
                 "",
                 Color.FromArgb(20, 184, 166),
                 "-1 -q -p --auto-ttl --allow-no-sni --blacklist \"{0}\"",
-                "66.22.244.1"
+                "162.159.130.234"
             ));
 
             _profiles.Add(new IspProfile(
@@ -2754,7 +2756,7 @@ namespace GoodbyeDPIGUI
                 "",
                 Color.FromArgb(168, 85, 247),
                 "-9 -q --wrong-chksum --wrong-seq --max-payload 1200 --allow-no-sni --blacklist \"{0}\"",
-                "66.22.244.2"
+                "162.159.135.234"
             ));
 
             _selectedProfileIndex = LoadSavedProfile();
@@ -6207,7 +6209,26 @@ namespace GoodbyeDPIGUI
             }
             else if (_isUpdateFailed)
             {
-                ToastNotification.Show("Güncelleme Yapılamadı", "Mevcut sürümle devam ediliyor.", ToastType.Warning, 5000);
+                string failDetail = _lastUpdateErrorDetails;
+                if (string.IsNullOrEmpty(failDetail))
+                {
+                    try
+                    {
+                        string errLogPath = Path.Combine(Path.GetTempPath(), "promax_last_update_error.txt");
+                        if (File.Exists(errLogPath)) failDetail = File.ReadAllText(errLogPath, Encoding.UTF8).Trim();
+                    }
+                    catch {}
+                }
+                string lowFail = (failDetail ?? "").ToLowerInvariant();
+                bool isAvBlock = lowFail.Contains("virüs") || lowFail.Contains("virus") || lowFail.Contains("istenmeyebilecek") || lowFail.Contains("unwanted") || lowFail.Contains("karantina") || lowFail.Contains("quarantin");
+                if (isAvBlock)
+                {
+                    ToastNotification.Show("Antivirüs Güncellemeyi Engelledi", "Windows Güvenliği'nden klasöre izin verip ProMAX-Setup ile güncelleyin.", ToastType.Warning, 7000);
+                }
+                else
+                {
+                    ToastNotification.Show("Güncelleme Yapılamadı", "Mevcut sürümle devam ediliyor.", ToastType.Warning, 5000);
+                }
             }
             EnsureAccountSessionOnStartup();
             UpdateAccountFooterLabel();
@@ -6329,7 +6350,7 @@ namespace GoodbyeDPIGUI
                             {
                                 this.BeginInvoke((MethodInvoker)delegate
                                 {
-                                    if (_isDisposing || this.IsDisposed) return;
+                                    if (_isDisposing || this.IsDisposed || !Environment.UserInteractive) return;
                                     using (LegalNoticeDialog legal = new LegalNoticeDialog())
                                     {
                                         if (legal.ShowDialog(this) == DialogResult.OK)
@@ -6351,7 +6372,7 @@ namespace GoodbyeDPIGUI
                 return;
             }
 
-            if (!_startMinimized)
+            if (!_startMinimized && Environment.UserInteractive)
             {
                 PromptAccountDialogIfNeeded(false);
             }
@@ -6359,6 +6380,11 @@ namespace GoodbyeDPIGUI
 
         private bool PromptAccountDialogIfNeeded(bool forceShow)
         {
+            if (!Environment.UserInteractive)
+            {
+                AppLogger.Log("AUTH", "Etkileşimli olmayan oturumda hesap penceresi atlandı.", LogLevel.Warn);
+                return false;
+            }
             if (AppAuth.IsBanned)
             {
                 MessageBox.Show(this, "Hesabınız veya bu bilgisayar engellendi.\nNeden: " + (AppAuth.BanReason ?? "Kural ihlali"), "Erişim Engellendi", MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -6386,11 +6412,14 @@ namespace GoodbyeDPIGUI
                     try { form.StopProtectionCore(); } catch {}
                     try { form.SyncUIStateSafe(); } catch {}
                     try { form.UpdateAccountFooterLabel(); } catch {}
-                    MessageBox.Show(form,
-                        "Hesabınız veya bu bilgisayar engellendi ve koruma durduruldu.\nNeden: " + (string.IsNullOrEmpty(reason) ? "Kural ihlali" : reason),
-                        "Hesap / HWID Engellendi",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Error);
+                    if (Environment.UserInteractive)
+                    {
+                        MessageBox.Show(form,
+                            "Hesabınız veya bu bilgisayar engellendi ve koruma durduruldu.\nNeden: " + (string.IsNullOrEmpty(reason) ? "Kural ihlali" : reason),
+                            "Hesap / HWID Engellendi",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Error);
+                    }
                 });
             }
             catch {}
@@ -7138,8 +7167,9 @@ namespace GoodbyeDPIGUI
                     }
                     if (string.IsNullOrEmpty(hotSwapDetails))
                     {
-                        hotSwapDetails = "PowerShell hot-swap kurulumu tamamlanamadı ve uygulama yedekten (--update-failed) geri açıldı.";
+                        hotSwapDetails = "Güncelleme kurulumu tamamlanamadı ve uygulama yedekten (--update-failed) geri açıldı.";
                     }
+                    _lastUpdateErrorDetails = hotSwapDetails;
                     AppLogger.Log("UPDATE", "Güncelleme kurulum hatası tespit edildi: " + hotSwapDetails, LogLevel.Error);
                     AppTelemetry.ReportIncidentAsync("UPDATE_FAIL", "CRITICAL", "UPDATE_HOTSWAP_FAILED", hotSwapDetails);
                 }
@@ -8616,7 +8646,7 @@ namespace GoodbyeDPIGUI
                 bool hasNetPing = int.TryParse(_pingMs, out netVal);
                 Color pingTone = (!hasNetPing)
                     ? Color.FromArgb(90, 105, 125)
-                    : (netVal < 60 ? Color.FromArgb(52, 211, 153) : (netVal < 120 ? Color.FromArgb(245, 158, 11) : Color.FromArgb(239, 68, 68)));
+                    : (netVal < 70 ? Color.FromArgb(52, 211, 153) : (netVal < 120 ? Color.FromArgb(245, 158, 11) : Color.FromArgb(239, 68, 68)));
 
                 Color chipBg = _isPingHovered
                     ? MainForm.BlendOver(tp.CardHover, pingTone, 42)
@@ -8669,7 +8699,11 @@ namespace GoodbyeDPIGUI
             }
             IspProfile currentProfile = (_selectedProfileIndex >= 0 && _selectedProfileIndex < _profiles.Count) ? _profiles[_selectedProfileIndex] : null;
             string ispInfo = (currentProfile != null && !string.IsNullOrEmpty(currentProfile.Name)) ? string.Format(" ({0})", currentProfile.Name) : "";
-            return string.Format("Gecikme: {0} ms{1}\nYeniden ölçmek için tıklayın.", _pingMs, ispInfo);
+            if (!string.IsNullOrEmpty(_gatewayPingMs) && _gatewayPingMs != "--")
+            {
+                return string.Format("Avrupa (Ses) tahmini: {0} ms{1}\nGateway (Cloudflare): {2} ms\nYeniden ölçmek için tıklayın.", _pingMs, ispInfo, _gatewayPingMs);
+            }
+            return string.Format("Avrupa (Ses) tahmini: {0} ms{1}\nYeniden ölçmek için tıklayın.", _pingMs, ispInfo);
         }
 
         private void HeaderPanel_MouseMove(object sender, MouseEventArgs e)
@@ -9372,7 +9406,7 @@ namespace GoodbyeDPIGUI
                             {
                                 this.BeginInvoke((MethodInvoker)delegate
                                 {
-                                    if (_isDisposing || this.IsDisposed) return;
+                                    if (_isDisposing || this.IsDisposed || !Environment.UserInteractive) return;
                                     MarkBestIspProfile(suggested, saveToRegistry: true);
                                     if (!_isRunning && !_userManuallySelectedIsp)
                                     {
@@ -10030,20 +10064,56 @@ namespace GoodbyeDPIGUI
                         : null;
 
                     long pingTime = -1;
+                    long gatewayTime = -1;
                     int lossPct;
 
-                    if (currentProfile != null && !string.IsNullOrEmpty(currentProfile.PeeringTarget))
+                    string[] euVoiceTargets = new string[] {
+                        "s3.eu-central-1.amazonaws.com",
+                        "fra.speedtest.clouvider.net",
+                        "ams.speedtest.clouvider.net",
+                        "de-cix.net"
+                    };
+                    for (int ei = 0; ei < euVoiceTargets.Length; ei++)
                     {
-                        pingTime = NetworkProbe.MeasureTargetQuality(currentProfile.PeeringTarget, 2, 550, out lossPct);
+                        long euRtt = NetworkProbe.MeasureTargetQuality(euVoiceTargets[ei], 2, 650, out lossPct);
+                        if (euRtt >= 0)
+                        {
+                            pingTime = euRtt;
+                            break;
+                        }
                     }
 
-                    if (pingTime < 0)
+                    string discordIp = null;
+                    try
+                    {
+                        IPAddress[] gwAddrs = Dns.GetHostAddresses("gateway.discord.gg");
+                        for (int ai = 0; ai < gwAddrs.Length; ai++)
+                        {
+                            IPAddress addr = gwAddrs[ai];
+                            if (addr.AddressFamily == AddressFamily.InterNetwork && !NetworkProbe.IsPoisonedDiscordIp(addr))
+                            {
+                                discordIp = addr.ToString();
+                                break;
+                            }
+                        }
+                    }
+                    catch {}
+
+                    if (!string.IsNullOrEmpty(discordIp))
+                    {
+                        gatewayTime = NetworkProbe.MeasureTargetQuality(discordIp, 2, 550, out lossPct);
+                    }
+                    if (gatewayTime < 0 && currentProfile != null && !string.IsNullOrEmpty(currentProfile.PeeringTarget))
+                    {
+                        gatewayTime = NetworkProbe.MeasureTargetQuality(currentProfile.PeeringTarget, 2, 550, out lossPct);
+                    }
+                    if (gatewayTime < 0)
                     {
                         string[] fallbackTargets = new string[] {
-                            "66.22.244.2",
-                            "66.22.244.1",
-                            "80.81.192.137",
-                            "80.81.192.82"
+                            "162.159.135.234",
+                            "162.159.130.234",
+                            "162.159.135.232",
+                            "162.159.128.233"
                         };
 
                         using (Ping ping = new Ping())
@@ -10055,13 +10125,19 @@ namespace GoodbyeDPIGUI
                                     PingReply reply = ping.Send(fallbackTargets[i], 650);
                                     if (reply != null && reply.Status == IPStatus.Success)
                                     {
-                                        pingTime = reply.RoundtripTime;
+                                        gatewayTime = reply.RoundtripTime;
                                         break;
                                     }
                                 }
                                 catch {}
                             }
                         }
+                    }
+
+                    _gatewayPingMs = gatewayTime >= 0 ? gatewayTime.ToString() : "--";
+                    if (pingTime < 0 && gatewayTime >= 0)
+                    {
+                        pingTime = gatewayTime;
                     }
 
                     measuredMs = pingTime;
@@ -13720,7 +13796,7 @@ namespace GoodbyeDPIGUI
                             {
                                 this.BeginInvoke((MethodInvoker)delegate
                                 {
-                                    if (_isDisposing || this.IsDisposed) return;
+                                    if (_isDisposing || this.IsDisposed || !Environment.UserInteractive) return;
                                     ToastNotification.Show("DNS Engeli",
                                         "DNS yanıt vermiyor. Onarmak için tıklayın.",
                                         ToastType.Warning, 7000,
@@ -13984,7 +14060,7 @@ namespace GoodbyeDPIGUI
             OptimizeGamingNetworkDirect();
 
             string[] testTargets = new string[] {
-                "66.22.244.2",
+                "162.159.135.234",
                 "80.81.192.82"
             };
 
@@ -14665,7 +14741,7 @@ namespace GoodbyeDPIGUI
                     string[] legacyTaskNames = new string[] { "GoodbyeDPI", "GoodbyeDPI Turkey", "GoodbyeDPI_Turkey", "GoodbyeDPI-Turkey", "GoodbyeDPI_Turkey_GUI" };
                     for (int ti = 0; ti < legacyTaskNames.Length; ti++)
                     {
-                        RunCommandGetExit("schtasks", "/delete /tn \"" + legacyTaskNames[ti] + "\" /f");
+                        DeleteScheduledTaskCom(legacyTaskNames[ti]);
                     }
 
                     RemoveLegacyServiceIfExists("GoodbyeDPI");
@@ -15200,14 +15276,90 @@ namespace GoodbyeDPIGUI
         private const string ScheduledTaskName = "GoodbyeDPI Pro MAX";
         private const string LegacyScheduledTaskName = "GoodbyeDPI Turkey";
         private const string AutoStartRegistryValue = "AutoStartEnabled";
+        private const string AutoStartPathRegistryValue = "AutoStartExePath";
 
-        private static string EscapeXml(string s)
+        private static object GetRootTaskFolderCom(out object service)
         {
-            if (string.IsNullOrEmpty(s)) return "";
-            return s.Replace("&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("\"", "&quot;").Replace("'", "&apos;");
+            service = null;
+            Type tsType = Type.GetTypeFromProgID("Schedule.Service");
+            if (tsType == null) return null;
+            service = Activator.CreateInstance(tsType);
+            tsType.InvokeMember("Connect", System.Reflection.BindingFlags.InvokeMethod, null, service, null);
+            return tsType.InvokeMember("GetFolder", System.Reflection.BindingFlags.InvokeMethod, null, service, new object[] { "\\" });
         }
 
-        private static void SaveAutoStartRegistryFlag(bool enabled)
+        private static void SetComProperty(object target, string name, object value)
+        {
+            target.GetType().InvokeMember(name, System.Reflection.BindingFlags.SetProperty, null, target, new object[] { value });
+        }
+
+        private static object GetComProperty(object target, string name)
+        {
+            return target.GetType().InvokeMember(name, System.Reflection.BindingFlags.GetProperty, null, target, null);
+        }
+
+        private static object InvokeComMethod(object target, string name, object[] args)
+        {
+            return target.GetType().InvokeMember(name, System.Reflection.BindingFlags.InvokeMethod, null, target, args);
+        }
+
+        private static bool DoesScheduledTaskExistCom(string taskName)
+        {
+            object service = null;
+            object folder = null;
+            object task = null;
+            try
+            {
+                folder = GetRootTaskFolderCom(out service);
+                if (folder == null) return false;
+                task = InvokeComMethod(folder, "GetTask", new object[] { taskName });
+                return task != null;
+            }
+            catch { return false; }
+            finally
+            {
+                try { if (task != null) System.Runtime.InteropServices.Marshal.ReleaseComObject(task); } catch {}
+                try { if (folder != null) System.Runtime.InteropServices.Marshal.ReleaseComObject(folder); } catch {}
+                try { if (service != null) System.Runtime.InteropServices.Marshal.ReleaseComObject(service); } catch {}
+            }
+        }
+
+        private static void DeleteScheduledTaskCom(string taskName)
+        {
+            object service = null;
+            object folder = null;
+            try
+            {
+                folder = GetRootTaskFolderCom(out service);
+                if (folder == null) return;
+                InvokeComMethod(folder, "DeleteTask", new object[] { taskName, 0 });
+            }
+            catch {}
+            finally
+            {
+                try { if (folder != null) System.Runtime.InteropServices.Marshal.ReleaseComObject(folder); } catch {}
+                try { if (service != null) System.Runtime.InteropServices.Marshal.ReleaseComObject(service); } catch {}
+            }
+        }
+
+        private static string LoadAutoStartExePath()
+        {
+            try
+            {
+                using (RegistryKey key = Registry.CurrentUser.OpenSubKey(AppSettingsRegistryKey, false))
+                {
+                    if (key != null)
+                    {
+                        object v = key.GetValue(AutoStartPathRegistryValue);
+                        if (v != null) return v.ToString();
+                    }
+                }
+            }
+            catch {}
+            return "";
+        }
+
+        private static void SaveAutoStartRegistryFlag(bool enabled, string exePath = null)
         {
             try
             {
@@ -15215,8 +15367,17 @@ namespace GoodbyeDPIGUI
                 {
                     if (key != null)
                     {
-                        if (enabled) key.SetValue(AutoStartRegistryValue, 1, RegistryValueKind.DWord);
-                        else key.DeleteValue(AutoStartRegistryValue, false);
+                        if (enabled)
+                        {
+                            key.SetValue(AutoStartRegistryValue, 1, RegistryValueKind.DWord);
+                            if (!string.IsNullOrEmpty(exePath))
+                                key.SetValue(AutoStartPathRegistryValue, exePath, RegistryValueKind.String);
+                        }
+                        else
+                        {
+                            key.DeleteValue(AutoStartRegistryValue, false);
+                            key.DeleteValue(AutoStartPathRegistryValue, false);
+                        }
                     }
                 }
             }
@@ -15242,7 +15403,17 @@ namespace GoodbyeDPIGUI
         private static void CreateOrUpdateAutoStartTask(string exePath)
         {
             if (string.IsNullOrEmpty(exePath)) return;
-            string tempXml = null;
+            object service = null;
+            object folder = null;
+            object taskDef = null;
+            object regInfo = null;
+            object triggers = null;
+            object trigger = null;
+            object principal = null;
+            object settings = null;
+            object actions = null;
+            object action = null;
+            object registered = null;
             try
             {
                 string userSidOrName = null;
@@ -15255,72 +15426,58 @@ namespace GoodbyeDPIGUI
                 catch {}
 
                 string workDir = Path.GetDirectoryName(exePath) ?? "";
-                string userIdNode = !string.IsNullOrEmpty(userSidOrName)
-                    ? ("      <UserId>" + EscapeXml(userSidOrName) + "</UserId>\r\n")
-                    : "";
 
-                string xml =
-                    "<?xml version=\"1.0\" encoding=\"UTF-16\"?>\r\n" +
-                    "<Task version=\"1.2\" xmlns=\"http://schemas.microsoft.com/windows/2004/02/mit/task\">\r\n" +
-                    "  <RegistrationInfo>\r\n" +
-                    "    <Description>GoodbyeDPI Pro MAX Windows acilisinda yonetici yetkisiyle sistem tepsisinde baslatilir.</Description>\r\n" +
-                    "  </RegistrationInfo>\r\n" +
-                    "  <Triggers>\r\n" +
-                    "    <LogonTrigger>\r\n" +
-                    "      <Enabled>true</Enabled>\r\n" +
-                    userIdNode +
-                    "      <Delay>PT3S</Delay>\r\n" +
-                    "    </LogonTrigger>\r\n" +
-                    "  </Triggers>\r\n" +
-                    "  <Principals>\r\n" +
-                    "    <Principal id=\"Author\">\r\n" +
-                    userIdNode +
-                    "      <LogonType>InteractiveToken</LogonType>\r\n" +
-                    "      <RunLevel>HighestAvailable</RunLevel>\r\n" +
-                    "    </Principal>\r\n" +
-                    "  </Principals>\r\n" +
-                    "  <Settings>\r\n" +
-                    "    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>\r\n" +
-                    "    <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>\r\n" +
-                    "    <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>\r\n" +
-                    "    <AllowHardTerminate>false</AllowHardTerminate>\r\n" +
-                    "    <StartWhenAvailable>true</StartWhenAvailable>\r\n" +
-                    "    <RunOnlyIfNetworkAvailable>false</RunOnlyIfNetworkAvailable>\r\n" +
-                    "    <AllowStartOnDemand>true</AllowStartOnDemand>\r\n" +
-                    "    <Enabled>true</Enabled>\r\n" +
-                    "    <Hidden>false</Hidden>\r\n" +
-                    "    <ExecutionTimeLimit>PT0S</ExecutionTimeLimit>\r\n" +
-                    "    <Priority>7</Priority>\r\n" +
-                    "  </Settings>\r\n" +
-                    "  <Actions Context=\"Author\">\r\n" +
-                    "    <Exec>\r\n" +
-                    "      <Command>" + EscapeXml(exePath) + "</Command>\r\n" +
-                    "      <Arguments>--minimized</Arguments>\r\n" +
-                    "      <WorkingDirectory>" + EscapeXml(workDir) + "</WorkingDirectory>\r\n" +
-                    "    </Exec>\r\n" +
-                    "  </Actions>\r\n" +
-                    "</Task>\r\n";
-
-                tempXml = Path.Combine(Path.GetTempPath(), "promax_autostart_" + Guid.NewGuid().ToString("N") + ".xml");
-                File.WriteAllText(tempXml, xml, Encoding.Unicode);
-
-                int code = RunCommandGetExit("schtasks", "/create /tn \"" + ScheduledTaskName + "\" /xml \"" + tempXml + "\" /f");
-                if (code != 0)
+                folder = GetRootTaskFolderCom(out service);
+                if (folder == null || service == null)
                 {
-                    string safeExePath = exePath.Replace("\"", "");
-                    code = RunCommandGetExit("schtasks", "/create /tn \"" + ScheduledTaskName + "\" /tr \"\\\"" + safeExePath + "\\\" --minimized\" /sc ONLOGON /rl HIGHEST /f");
+                    AppLogger.Log("SYSTEM", "Gorev Zamanlayici COM servisi kullanilamiyor.", LogLevel.Warn);
+                    return;
                 }
-                RunCommandGetExit("schtasks", "/delete /tn \"" + LegacyScheduledTaskName + "\" /f");
+
+                taskDef = InvokeComMethod(service, "NewTask", new object[] { 0 });
+
+                regInfo = GetComProperty(taskDef, "RegistrationInfo");
+                SetComProperty(regInfo, "Description", "Pro MAX Windows acilisinda yonetici yetkisiyle sistem tepsisinde baslatilir.");
+
+                triggers = GetComProperty(taskDef, "Triggers");
+                trigger = InvokeComMethod(triggers, "Create", new object[] { 9 }); // TASK_TRIGGER_LOGON
+                SetComProperty(trigger, "Enabled", true);
+                SetComProperty(trigger, "Delay", "PT3S");
+                if (!string.IsNullOrEmpty(userSidOrName))
+                    SetComProperty(trigger, "UserId", userSidOrName);
+
+                principal = GetComProperty(taskDef, "Principal");
+                if (!string.IsNullOrEmpty(userSidOrName))
+                    SetComProperty(principal, "UserId", userSidOrName);
+                SetComProperty(principal, "LogonType", 3); // TASK_LOGON_INTERACTIVE_TOKEN
+                SetComProperty(principal, "RunLevel", 1);  // TASK_RUNLEVEL_HIGHEST
+
+                settings = GetComProperty(taskDef, "Settings");
+                SetComProperty(settings, "MultipleInstances", 2); // TASK_INSTANCES_IGNORE_NEW
+                SetComProperty(settings, "DisallowStartIfOnBatteries", false);
+                SetComProperty(settings, "StopIfGoingOnBatteries", false);
+                SetComProperty(settings, "AllowHardTerminate", false);
+                SetComProperty(settings, "StartWhenAvailable", true);
+                SetComProperty(settings, "RunOnlyIfNetworkAvailable", false);
+                SetComProperty(settings, "AllowStartOnDemand", true);
+                SetComProperty(settings, "Enabled", true);
+                SetComProperty(settings, "Hidden", false);
+                SetComProperty(settings, "ExecutionTimeLimit", "PT0S");
+                SetComProperty(settings, "Priority", 7);
+
+                actions = GetComProperty(taskDef, "Actions");
+                action = InvokeComMethod(actions, "Create", new object[] { 0 }); // TASK_ACTION_EXEC
+                SetComProperty(action, "Path", exePath);
+                SetComProperty(action, "Arguments", "--minimized");
+                SetComProperty(action, "WorkingDirectory", workDir);
+
+                registered = InvokeComMethod(folder, "RegisterTaskDefinition",
+                    new object[] { ScheduledTaskName, taskDef, 6, null, null, 3, null }); // TASK_CREATE_OR_UPDATE
+
+                DeleteScheduledTaskCom(LegacyScheduledTaskName);
                 CleanupLegacyRunEntries();
-                SaveAutoStartRegistryFlag(true);
-                if (code == 0)
-                {
-                    AppLogger.Log("SYSTEM", "Otomatik baslatma gorevi (Yuksek Yetki / Gorev Zamanlayici) kaydedildi: " + exePath);
-                }
-                else
-                {
-                    AppLogger.Log("SYSTEM", "Otomatik baslatma gorevi kaydedilemedi (schtasks exit=" + code.ToString() + ").", LogLevel.Warn);
-                }
+                SaveAutoStartRegistryFlag(true, exePath);
+                AppLogger.Log("SYSTEM", "Otomatik baslatma gorevi kaydedildi: " + exePath);
             }
             catch (Exception ex)
             {
@@ -15328,10 +15485,17 @@ namespace GoodbyeDPIGUI
             }
             finally
             {
-                if (!string.IsNullOrEmpty(tempXml))
-                {
-                    try { if (File.Exists(tempXml)) File.Delete(tempXml); } catch {}
-                }
+                try { if (registered != null) System.Runtime.InteropServices.Marshal.ReleaseComObject(registered); } catch {}
+                try { if (action != null) System.Runtime.InteropServices.Marshal.ReleaseComObject(action); } catch {}
+                try { if (actions != null) System.Runtime.InteropServices.Marshal.ReleaseComObject(actions); } catch {}
+                try { if (settings != null) System.Runtime.InteropServices.Marshal.ReleaseComObject(settings); } catch {}
+                try { if (principal != null) System.Runtime.InteropServices.Marshal.ReleaseComObject(principal); } catch {}
+                try { if (trigger != null) System.Runtime.InteropServices.Marshal.ReleaseComObject(trigger); } catch {}
+                try { if (triggers != null) System.Runtime.InteropServices.Marshal.ReleaseComObject(triggers); } catch {}
+                try { if (regInfo != null) System.Runtime.InteropServices.Marshal.ReleaseComObject(regInfo); } catch {}
+                try { if (taskDef != null) System.Runtime.InteropServices.Marshal.ReleaseComObject(taskDef); } catch {}
+                try { if (folder != null) System.Runtime.InteropServices.Marshal.ReleaseComObject(folder); } catch {}
+                try { if (service != null) System.Runtime.InteropServices.Marshal.ReleaseComObject(service); } catch {}
             }
         }
 
@@ -15339,8 +15503,8 @@ namespace GoodbyeDPIGUI
         {
             try
             {
-                RunCommandGetExit("schtasks", "/delete /tn \"" + ScheduledTaskName + "\" /f");
-                RunCommandGetExit("schtasks", "/delete /tn \"" + LegacyScheduledTaskName + "\" /f");
+                DeleteScheduledTaskCom(ScheduledTaskName);
+                DeleteScheduledTaskCom(LegacyScheduledTaskName);
                 CleanupLegacyRunEntries();
                 SaveAutoStartRegistryFlag(false);
                 AppLogger.Log("SYSTEM", "Windows otomatik baslatma gorevi kaldirildi.");
@@ -15372,9 +15536,9 @@ namespace GoodbyeDPIGUI
                         if (val != null) return true;
                     }
                 }
-                if (RunCommandGetExit("schtasks", "/query /tn \"" + ScheduledTaskName + "\"") == 0)
+                if (DoesScheduledTaskExistCom(ScheduledTaskName))
                 {
-                    SaveAutoStartRegistryFlag(true);
+                    SaveAutoStartRegistryFlag(true, Application.ExecutablePath);
                     return true;
                 }
             }
@@ -15414,10 +15578,15 @@ namespace GoodbyeDPIGUI
                 if (_chkAutoStart != null && _chkAutoStart.Checked)
                 {
                     string exePath = Application.ExecutablePath;
+                    string savedPath = LoadAutoStartExePath();
                     ThreadPool.QueueUserWorkItem(delegate
                     {
                         try
                         {
+                            if (string.Equals(savedPath, exePath, StringComparison.OrdinalIgnoreCase) && DoesScheduledTaskExistCom(ScheduledTaskName))
+                            {
+                                return;
+                            }
                             CreateOrUpdateAutoStartTask(exePath);
                         }
                         catch {}
@@ -27530,7 +27699,7 @@ namespace GoodbyeDPIGUI
                     ProcessStartInfo psi = new ProcessStartInfo();
                     psi.FileName = tempSetup;
                     string safeBaseDir = baseDir.TrimEnd('\\', '/').Replace("\"", "");
-                    psi.Arguments = string.Format("--auto-install --cleanup-old \"{0}\"", safeBaseDir);
+                    psi.Arguments = string.Format("/SILENT /SUPPRESSMSGBOXES /NORESTART --auto-install --cleanup-old \"{0}\"", safeBaseDir);
                     psi.UseShellExecute = true;
                     using (Process launched = Process.Start(psi)) { }
 
@@ -27713,7 +27882,7 @@ namespace GoodbyeDPIGUI
                     baseUrl,
                     sep,
                     Uri.EscapeDataString(deviceId ?? "unknown"),
-                    Uri.EscapeDataString(ver ?? "0.6.5"),
+                    Uri.EscapeDataString(ver ?? "0.6.6"),
                     Uri.EscapeDataString(isp ?? "Bilinmiyor"),
                     Uri.EscapeDataString(os ?? "Windows"),
                     Uri.EscapeDataString(dns ?? "Otomatik"),
@@ -27766,7 +27935,7 @@ namespace GoodbyeDPIGUI
                     string requestUrl = string.Format("{0}?id={1}&v={2}&isp={3}&os={4}&dns={5}&ms={6}&err={7}&hwid={8}",
                         HeartbeatEndpointUrl,
                         Uri.EscapeDataString(deviceId ?? "unknown"),
-                        Uri.EscapeDataString(ver ?? "0.6.5"),
+                        Uri.EscapeDataString(ver ?? "0.6.6"),
                         Uri.EscapeDataString(isp ?? "Bilinmiyor"),
                         Uri.EscapeDataString(os ?? "Windows"),
                         Uri.EscapeDataString(dns ?? "Otomatik"),
@@ -27913,7 +28082,7 @@ namespace GoodbyeDPIGUI
                     sb.Append("\"profile\":\"").Append(EscapeJsonString(profile ?? "Standart")).Append("\",");
                     sb.Append("\"dns\":\"").Append(EscapeJsonString(dns ?? "Otomatik")).Append("\",");
                     sb.Append("\"ping_ms\":").Append(dnsPing).Append(",");
-                    sb.Append("\"version\":\"").Append(EscapeJsonString(ver ?? "0.6.5")).Append("\",");
+                    sb.Append("\"version\":\"").Append(EscapeJsonString(ver ?? "0.6.6")).Append("\",");
                     sb.Append("\"os\":\"").Append(EscapeJsonString(os ?? "Windows")).Append("\",");
                     sb.Append("\"details\":").Append(string.IsNullOrEmpty(details) ? "null" : "\"" + EscapeJsonString(details) + "\"");
                     sb.Append("}");
@@ -27955,7 +28124,7 @@ namespace GoodbyeDPIGUI
                                 Uri.EscapeDataString(profile ?? "Standart"),
                                 Uri.EscapeDataString(dns ?? "Otomatik"),
                                 dnsPing.ToString(),
-                                Uri.EscapeDataString(ver ?? "0.6.5"),
+                                Uri.EscapeDataString(ver ?? "0.6.6"),
                                 Uri.EscapeDataString(os ?? "Windows"));
 
                             HttpWebRequest getReq = (HttpWebRequest)WebRequest.Create(fallbackUrl);
@@ -29694,7 +29863,7 @@ namespace GoodbyeDPIGUI
 
         public static string FormatVersion(Version v)
         {
-            if (v == null) return "0.6.5";
+            if (v == null) return "0.6.6";
             if (v.Revision > 0)
                 return string.Format("{0}.{1}.{2}.{3}", v.Major, v.Minor, v.Build >= 0 ? v.Build : 0, v.Revision);
             int build = v.Build >= 0 ? v.Build : 0;
@@ -30004,185 +30173,89 @@ namespace GoodbyeDPIGUI
             catch { return url; }
         }
 
-        public static string BuildHotSwapScript(string downloadedFilePath, bool isZip, string expectedSha)
-        {
-            string currentExe = Application.ExecutablePath;
-            int currentProcessId;
-            using (Process currentProcess = Process.GetCurrentProcess()) currentProcessId = currentProcess.Id;
-            string appDir = AppDomain.CurrentDomain.BaseDirectory.TrimEnd('\\', '/');
-            string oldExe = Path.Combine(appDir, Path.GetFileNameWithoutExtension(currentExe) + ".exe.old");
-
-            string sha = string.IsNullOrEmpty(expectedSha) ? "" : expectedSha.Trim().ToLowerInvariant();
-            if (!IsValidSha256(sha)) throw new ArgumentException("Güncelleme paketi için geçerli SHA-256 özeti zorunludur.", "expectedSha");
-            string srcQ = downloadedFilePath.Replace("'", "''");
-            string appQ = appDir.Replace("'", "''");
-            string exeQ = currentExe.Replace("'", "''");
-            string oldQ = oldExe.Replace("'", "''");
-
-            StringBuilder sb = new StringBuilder();
-            sb.Append("$ErrorActionPreference = 'SilentlyContinue'; ");
-            sb.Append("$errLog = Join-Path $env:TEMP 'promax_last_update_error.txt'; ");
-            sb.Append("$errReason = ''; ");
-            sb.Append("$previousProcess = $null; ");
-            sb.Append("try { $previousProcess = [System.Diagnostics.Process]::GetProcessById(").Append(currentProcessId.ToString(System.Globalization.CultureInfo.InvariantCulture)).Append(") } catch {}; ");
-            sb.Append("if ($previousProcess) { try { if (-not $previousProcess.WaitForExit(8000)) { try { Stop-Process -Id $previousProcess.Id -Force -ErrorAction SilentlyContinue; $null = $previousProcess.WaitForExit(5000) } catch {} } } catch {} finally { $previousProcess.Dispose() } }; ");
-            sb.Append("$src = '").Append(srcQ).Append("'; ");
-            sb.Append("$target = '").Append(exeQ).Append("'; ");
-            sb.Append("$fail = $false; ");
-            sb.Append("$s = $null; $f = $null; try { ");
-            sb.Append("$s = [System.Security.Cryptography.SHA256]::Create(); ");
-            sb.Append("$f = [System.IO.File]::OpenRead($src); ");
-            sb.Append("$h = [System.BitConverter]::ToString($s.ComputeHash($f)).Replace('-', '').ToLower(); ");
-            sb.Append("if ($h -ne '").Append(sha).Append("') { $fail = $true; $errReason = 'HotSwap SHA256 uyusmazligi (beklenen: ").Append(sha).Append(", gercek: ' + $h + ')' } ");
-            sb.Append("} catch { $fail = $true; $errReason = 'HotSwap SHA256 okuma hatasi: ' + $_.Exception.Message } finally { if ($f) { try { $f.Close(); $f.Dispose() } catch {} }; if ($s) { try { $s.Dispose() } catch {} } }; ");
-            sb.Append("if ($fail) { try { [System.IO.File]::WriteAllText($errLog, $errReason, [System.Text.Encoding]::UTF8) } catch {}; Start-Process $target -ArgumentList '--update-failed'; exit 1 }; ");
-            sb.Append("Get-Process -Name goodbyedpi -ErrorAction SilentlyContinue | Stop-Process -Force; ");
-            string appDriverService = AppLogger.FindWinDivertServiceName();
-            if (!string.IsNullOrEmpty(appDriverService))
-            {
-                sb.Append("try { Stop-Service -Name '").Append(appDriverService.Replace("'", "''")).Append("' -Force -ErrorAction SilentlyContinue } catch {}; ");
-            }
-
-            if (isZip)
-            {
-                sb.Append("$stage = Join-Path $env:TEMP ('upd_' + [Guid]::NewGuid().ToString('N')); ");
-                sb.Append("$backupRoot = Join-Path $env:TEMP ('upd_backup_' + [Guid]::NewGuid().ToString('N')); ");
-                sb.Append("$ok = $true; ");
-                sb.Append("try { ");
-                sb.Append("New-Item -ItemType Directory -Path $stage -Force | Out-Null; ");
-                sb.Append("$ext = $false; $unsafe = $false; ");
-                sb.Append("try { ");
-                sb.Append("Add-Type -AssemblyName System.IO.Compression.FileSystem -ErrorAction Stop; ");
-                sb.Append("$zip = [System.IO.Compression.ZipFile]::OpenRead($src); ");
-                sb.Append("foreach ($e in $zip.Entries) { $entryName = $e.FullName.Replace('/', '\\'); $parts = $entryName.Split([char]92); if ([System.IO.Path]::IsPathRooted($entryName) -or $entryName.Contains(':') -or $parts -contains '..') { $unsafe = $true } }; ");
-                sb.Append("$zip.Dispose(); $zip = $null; ");
-                sb.Append("if (-not $unsafe) { ");
-                sb.Append("[System.IO.Compression.ZipFile]::ExtractToDirectory($src, $stage); ");
-                sb.Append("$ext = $true ");
-                sb.Append("} ");
-                sb.Append("} catch { if ($zip) { try { $zip.Dispose() } catch {} }; $ext = $false }; ");
-                sb.Append("if ($unsafe) { $errReason = 'Guvenli olmayan ZIP girdisi (zip-slip)'; throw 'unsafe archive entry' }; ");
-                sb.Append("if (-not $ext) { ");
-                sb.Append("if (Test-Path $stage) { Remove-Item $stage -Recurse -Force -ErrorAction SilentlyContinue }; ");
-                sb.Append("New-Item -ItemType Directory -Path $stage -Force | Out-Null; ");
-                sb.Append("try { ");
-                sb.Append("$sh = New-Object -ComObject Shell.Application; ");
-                sb.Append("$zn = $sh.NameSpace($src); $dn = $sh.NameSpace($stage); ");
-                sb.Append("if ($zn -and $dn) { $dn.CopyHere($zn.Items(), 0x14) }; ");
-                sb.Append("$stable = 0; $prev = -1; ");
-                sb.Append("for ($w = 0; $w -lt 120; $w++) { ");
-                sb.Append("Start-Sleep -Milliseconds 500; ");
-                sb.Append("$items = @(Get-ChildItem -Path $stage -Recurse -ErrorAction SilentlyContinue); ");
-                sb.Append("$hasExe = $false; foreach ($it in $items) { if (-not $it.PSIsContainer -and $it.Name -like '*GoodbyeDPI*.exe') { $hasExe = $true; break } }; ");
-                sb.Append("if ($hasExe -and $items.Count -eq $prev) { $stable++; if ($stable -ge 3) { $ext = $true; break } } else { $stable = 0 }; ");
-                sb.Append("$prev = $items.Count ");
-                sb.Append("} ");
-                sb.Append("} catch {} ");
-                sb.Append("}; ");
-                sb.Append("if (-not $ext) { $errReason = 'ZIP arsivi cikartilamadi (ZipFile ve Shell.Application basarisiz)'; throw 'archive extraction failed' }; ");
-                sb.Append("$contentRoot = $stage; ");
-                sb.Append("$subDirs = @(Get-ChildItem -Path $stage | Where-Object { $_.PSIsContainer }); ");
-                sb.Append("if ($subDirs.Count -eq 1 -and @(Get-ChildItem -Path $stage | Where-Object { -not $_.PSIsContainer }).Count -eq 0) { $contentRoot = $subDirs[0].FullName }; ");
-                sb.Append("$appRoot = [System.IO.Path]::GetFullPath('").Append(appQ).Append("').TrimEnd('\\') + '\\'; ");
-                sb.Append("$newExeInZip = Get-ChildItem -Path $contentRoot -Filter '*.exe' | Where-Object { $_.Name -ieq (Split-Path $target -Leaf) } | Select-Object -First 1; ");
-                sb.Append("if (-not $newExeInZip) { $newExeInZip = Get-ChildItem -Path $contentRoot -Filter 'GoodbyeDPI*.exe' | Select-Object -First 1 }; ");
-                sb.Append("if (-not $newExeInZip) { $ok = $false; $errReason = 'ZIP icinde GoodbyeDPI EXE bulunamadi'; throw 'missing exe in zip' }; ");
-                sb.Append("$touched = New-Object System.Collections.ArrayList; $files = @(Get-ChildItem -Path $contentRoot -Recurse | Where-Object { -not $_.PSIsContainer }); ");
-                sb.Append("foreach ($item in $files) { ");
-                sb.Append("$rel = $item.FullName.Substring($contentRoot.Length).TrimStart('\\', '/'); $relSafe = $rel.Replace('/', '\\'); $parts = $relSafe.Split([char]92); ");
-                sb.Append("if ([System.IO.Path]::IsPathRooted($relSafe) -or $relSafe.Contains(':') -or ($parts -contains '..')) { $ok = $false; $errReason = 'Gecersiz goreceli dosya yolu: ' + $relSafe; break }; ");
-                sb.Append("if ($newExeInZip -and ($item.FullName -ieq $newExeInZip.FullName)) { $relSafe = (Split-Path $target -Leaf); $dest = $target } else { $dest = [System.IO.Path]::GetFullPath((Join-Path $appRoot $relSafe)) }; ");
-                sb.Append("$appRootPrefix = $appRoot.TrimEnd('\\') + '\\'; ");
-                sb.Append("if (-not $dest.StartsWith($appRootPrefix, [System.StringComparison]::OrdinalIgnoreCase) -and -not ($dest -ieq $target)) { $ok = $false; $errReason = 'Hedef klasor disi dosya yolu: ' + $relSafe; break }; ");
-                sb.Append("$parent = Split-Path $dest; if (-not (Test-Path -LiteralPath $parent)) { New-Item -ItemType Directory -Path $parent -Force | Out-Null }; ");
-                sb.Append("if ($item.Name -ieq 'discord_whitelist.txt' -and (Test-Path -LiteralPath $dest)) { ");
-                sb.Append("try { $oldLines = @([System.IO.File]::ReadAllLines($dest)); $newLines = @([System.IO.File]::ReadAllLines($item.FullName)); $merged = New-Object System.Collections.ArrayList; $seen = @{}; foreach ($ln in ($oldLines + $newLines)) { $t = $ln.Trim(); if ($t.Length -gt 0 -and -not $seen.ContainsKey($t.ToLowerInvariant())) { $seen[$t.ToLowerInvariant()] = $true; $null = $merged.Add($t) } }; [System.IO.File]::WriteAllLines($dest, [string[]]$merged.ToArray(), (New-Object System.Text.UTF8Encoding($false))); continue } catch {} ");
-                sb.Append("}; ");
-                sb.Append("$sameHash = $false; ");
-                sb.Append("if (Test-Path -LiteralPath $dest) { $s2 = $null; $fs1 = $null; $fs2 = $null; try { $s2 = [System.Security.Cryptography.SHA256]::Create(); $fs1 = [System.IO.File]::OpenRead($item.FullName); $h1 = [System.BitConverter]::ToString($s2.ComputeHash($fs1)).Replace('-', ''); $fs2 = [System.IO.File]::OpenRead($dest); $h2 = [System.BitConverter]::ToString($s2.ComputeHash($fs2)).Replace('-', ''); if ($h1.Length -eq 64 -and $h1 -ieq $h2) { $sameHash = $true } } catch {} finally { if ($fs1) { try { $fs1.Close(); $fs1.Dispose() } catch {} }; if ($fs2) { try { $fs2.Close(); $fs2.Dispose() } catch {} }; if ($s2) { try { $s2.Dispose() } catch {} } } }; ");
-                sb.Append("if ($sameHash) { continue }; ");
-                sb.Append("$backupFile = Join-Path $backupRoot $relSafe; ");
-                sb.Append("if (Test-Path -LiteralPath $dest) { $backupParent = Split-Path $backupFile; if (-not (Test-Path -LiteralPath $backupParent)) { New-Item -ItemType Directory -Path $backupParent -Force | Out-Null }; try { Copy-Item -LiteralPath $dest -Destination $backupFile -Force -ErrorAction Stop } catch { $ok = $false; $errReason = 'Yedekleme basarisiz (' + $relSafe + '): ' + $_.Exception.Message; break } }; ");
-                sb.Append("$null = $touched.Add($relSafe); $copied = $false; $lastCopyErr = ''; $movedOld = $null; ");
-                sb.Append("for ($i = 0; $i -lt 12; $i++) { try { Copy-Item -LiteralPath $item.FullName -Destination $dest -Force -ErrorAction Stop; $copied = $true; break } catch { $lastCopyErr = $_.Exception.Message; if ($i -ge 2 -and (Test-Path -LiteralPath $dest)) { $candOld = $dest + '.old_' + $i; try { Move-Item -LiteralPath $dest -Destination $candOld -Force -ErrorAction Stop; $movedOld = $candOld } catch {} }; Start-Sleep -Milliseconds 250 } }; ");
-                sb.Append("if (-not $copied) { if ($movedOld -and (Test-Path -LiteralPath $movedOld) -and -not (Test-Path -LiteralPath $dest)) { try { Move-Item -LiteralPath $movedOld -Destination $dest -Force -ErrorAction SilentlyContinue } catch {} }; $ok = $false; $errReason = 'Dosya kopyalanamadi (' + $relSafe + '): ' + $lastCopyErr; break } ");
-                sb.Append("}; ");
-                sb.Append("if (-not (Test-Path -LiteralPath $target)) { $ok = $false; if (-not $errReason) { $errReason = 'Kurulum sonrasi hedef EXE bulunamadi' } }; ");
-                sb.Append("} catch { $ok = $false; if (-not $errReason) { $errReason = 'HotSwap istisnasi: ' + $_.Exception.Message } }; ");
-                sb.Append("$rollbackOk = $true; if (-not $ok) { foreach ($rel in $touched) { $dest = Join-Path $appRoot $rel; $backupFile = Join-Path $backupRoot $rel; try { if (Test-Path -LiteralPath $backupFile) { Copy-Item -LiteralPath $backupFile -Destination $dest -Force -ErrorAction Stop } elseif (Test-Path -LiteralPath $dest) { Remove-Item -LiteralPath $dest -Force -ErrorAction Stop } } catch { $rollbackOk = $false } }; if (-not (Test-Path -LiteralPath $target)) { $exeBackup = Join-Path $backupRoot (Split-Path $target -Leaf); if (Test-Path -LiteralPath $exeBackup) { try { Copy-Item -LiteralPath $exeBackup -Destination $target -Force -ErrorAction SilentlyContinue } catch {} } } }; ");
-                sb.Append("Remove-Item -LiteralPath $stage -Recurse -Force -ErrorAction SilentlyContinue; ");
-                sb.Append("if ($ok -or $rollbackOk) { Remove-Item -LiteralPath $backupRoot -Recurse -Force -ErrorAction SilentlyContinue }; ");
-                sb.Append("Remove-Item -LiteralPath $src -Force -ErrorAction SilentlyContinue; ");
-                sb.Append("if ($ok) { try { if (Test-Path $errLog) { Remove-Item $errLog -Force -ErrorAction SilentlyContinue } } catch {}; try { Start-Process $target -ArgumentList '--updated' } catch {} } else { try { [System.IO.File]::WriteAllText($errLog, $errReason, [System.Text.Encoding]::UTF8) } catch {}; try { Start-Process $target -ArgumentList '--update-failed' } catch {} }");
-            }
-            else
-            {
-                sb.Append("$ok = $true; ");
-                sb.Append("if (Test-Path -LiteralPath '").Append(oldQ).Append("') { Remove-Item -LiteralPath '").Append(oldQ).Append("' -Force -ErrorAction SilentlyContinue }; ");
-                sb.Append("$moved = $false; $lastMoveErr = ''; ");
-                sb.Append("for ($i = 0; $i -lt 12; $i++) { try { Move-Item -LiteralPath $target -Destination '").Append(oldQ).Append("' -Force -ErrorAction Stop; $moved = $true; break } catch { $lastMoveErr = $_.Exception.Message; Start-Sleep -Milliseconds 250 } }; ");
-                sb.Append("if ($moved) { ");
-                sb.Append("$placed = $false; ");
-                sb.Append("for ($i = 0; $i -lt 12; $i++) { try { Move-Item -LiteralPath $src -Destination $target -Force -ErrorAction Stop; $placed = $true; break } catch { $lastMoveErr = $_.Exception.Message; Start-Sleep -Milliseconds 250 } }; ");
-                sb.Append("if (-not $placed) { $ok = $false; $errReason = 'Yeni EXE hedef yola tasinamadi: ' + $lastMoveErr } ");
-                sb.Append("} else { $ok = $false; $errReason = 'Mevcut EXE .old yedegine tasinamadi: ' + $lastMoveErr }; ");
-                sb.Append("if (-not (Test-Path -LiteralPath $target)) { ");
-                sb.Append("$ok = $false; ");
-                sb.Append("for ($i = 0; $i -lt 10; $i++) { try { Move-Item -LiteralPath '").Append(oldQ).Append("' -Destination $target -Force -ErrorAction Stop; break } catch { Start-Sleep -Milliseconds 250 } }; ");
-                sb.Append("}; ");
-                sb.Append("Remove-Item -LiteralPath $src -Force -ErrorAction SilentlyContinue; ");
-                sb.Append("if ($ok) { try { if (Test-Path $errLog) { Remove-Item $errLog -Force -ErrorAction SilentlyContinue } } catch {}; Start-Process $target -ArgumentList '--updated' } else { try { [System.IO.File]::WriteAllText($errLog, $errReason, [System.Text.Encoding]::UTF8) } catch {}; Start-Process $target -ArgumentList '--update-failed' }");
-            }
-
-            return sb.ToString();
-        }
-
-        public static void ExecuteHotSwap(string downloadedFilePath, bool isZip)
-        {
-            ExecuteHotSwap(downloadedFilePath, isZip, null);
-        }
-
-        public static void ExecuteHotSwap(string downloadedFilePath, bool isZip, string expectedSha)
-        {
-            try
-            {
-                string psScript = BuildHotSwapScript(downloadedFilePath, isZip, expectedSha);
-
-                string powershellPath = "powershell.exe";
-                try
-                {
-                    string sysPs = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System), @"WindowsPowerShell\v1.0\powershell.exe");
-                    if (File.Exists(sysPs)) powershellPath = sysPs;
-                }
-                catch {}
-
-                string tempScriptPath = Path.Combine(Path.GetTempPath(), "promax_updater_" + Guid.NewGuid().ToString("N") + ".ps1");
-                string selfDeleteFooter = "\r\ntry { Remove-Item -LiteralPath $MyInvocation.MyCommand.Path -Force -ErrorAction SilentlyContinue } catch {}\r\n";
-                File.WriteAllText(tempScriptPath, psScript + selfDeleteFooter, Encoding.UTF8);
-
-                MainForm.PrepareProcessExitForHotSwap();
-
-                ProcessStartInfo psi = new ProcessStartInfo();
-                psi.FileName = powershellPath;
-                psi.Arguments = "-NoProfile -NoLogo -WindowStyle Hidden -NonInteractive -ExecutionPolicy Bypass -File \"" + tempScriptPath + "\"";
-                psi.CreateNoWindow = true;
-                psi.UseShellExecute = false;
-                psi.WindowStyle = ProcessWindowStyle.Hidden;
-                using (Process updater = Process.Start(psi))
-                {
-                    if (updater == null) throw new InvalidOperationException("Güncelleme yardımcısı başlatılamadı.");
-                }
-
-                try { Application.Exit(); } catch {}
-                try { Environment.Exit(0); } catch {}
-            }
-            catch (Exception ex)
-            {
-                MainForm.IsHotSwapExiting = false;
-                try { AppTelemetry.ReportIncidentAsync("UPDATE_FAIL", "CRITICAL", "UPDATE_HOTSWAP_LAUNCH_FAILED", ex.ToString()); } catch {}
-                MessageBox.Show("Güncelleme başlatılamadı: " + ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
+        public static string[] BuildSetupDownloadCandidates(UpdateInfo info)
+        {
+            List<string> list = new List<string>();
+            if (info == null || string.IsNullOrEmpty(info.SetupUrl) || !IsValidSha256(info.SetupSha256))
+                return list.ToArray();
+            string primary = info.SetupUrl.Trim();
+            if (!IsTrustedUpdateHost(primary) || !primary.EndsWith(".exe", StringComparison.OrdinalIgnoreCase))
+                return list.ToArray();
+            list.Add(primary);
+            string mirror = ToJsDelivrMirror(primary);
+            if (!string.IsNullOrEmpty(mirror) && mirror != primary && IsTrustedUpdateHost(mirror))
+                list.Add(mirror);
+            return list.ToArray();
+        }
+
+        public static void ExecuteHotSwap(string downloadedFilePath, bool isZip)
+        {
+            ExecuteHotSwap(downloadedFilePath, isZip, null);
+        }
+
+        public static void ExecuteHotSwap(string downloadedFilePath, bool isZip, string expectedSha)
+        {
+            try
+            {
+                if (isZip)
+                {
+                    try
+                    {
+                        Process.Start(new ProcessStartInfo("https://github.com/iamflyingfish/GoodbyeDPIproMaX/releases/latest") { UseShellExecute = true });
+                    }
+                    catch {}
+                    try { if (!string.IsNullOrEmpty(downloadedFilePath) && File.Exists(downloadedFilePath)) File.Delete(downloadedFilePath); } catch {}
+                    MessageBox.Show("Yeni sürüm indirilenler sayfasında açıldı. Güncellemek için ProMAX-Setup.exe dosyasını çalıştırın.", "Güncelleme", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+
+                string sha = string.IsNullOrEmpty(expectedSha) ? "" : expectedSha.Trim().ToLowerInvariant();
+                if (!IsValidSha256(sha))
+                    throw new InvalidOperationException("Güncelleme paketi için geçerli SHA-256 özeti zorunludur.");
+
+                if (string.IsNullOrEmpty(downloadedFilePath) || !File.Exists(downloadedFilePath))
+                    throw new FileNotFoundException("İndirilen kurulum dosyası bulunamadı.");
+
+                byte[] peHdr = new byte[2];
+                using (FileStream fs = File.OpenRead(downloadedFilePath))
+                {
+                    if (fs.Read(peHdr, 0, 2) < 2 || peHdr[0] != 0x4D || peHdr[1] != 0x5A)
+                        throw new InvalidOperationException("İndirilen dosya geçerli bir Windows kurulum paketi değil.");
+                }
+
+                string actualHex;
+                using (SHA256 hasher = SHA256.Create())
+                using (FileStream fs = File.OpenRead(downloadedFilePath))
+                {
+                    byte[] digest = hasher.ComputeHash(fs);
+                    StringBuilder hx = new StringBuilder(digest.Length * 2);
+                    for (int i = 0; i < digest.Length; i++) hx.Append(digest[i].ToString("x2"));
+                    actualHex = hx.ToString();
+                }
+                if (!string.Equals(actualHex, sha, StringComparison.OrdinalIgnoreCase))
+                    throw new InvalidOperationException("İndirilen kurulum dosyasının SHA-256 özeti eşleşmedi.");
+
+                MainForm.PrepareProcessExitForHotSwap();
+
+                ProcessStartInfo psi = new ProcessStartInfo();
+                psi.FileName = downloadedFilePath;
+                psi.Arguments = "/SILENT /SUPPRESSMSGBOXES /NORESTART --auto-install";
+                psi.UseShellExecute = true;
+                using (Process installer = Process.Start(psi))
+                {
+                    if (installer == null) throw new InvalidOperationException("Kurulum sihirbazı başlatılamadı.");
+                }
+
+                try { Application.Exit(); } catch {}
+                try { Environment.Exit(0); } catch {}
+            }
+            catch (Exception ex)
+            {
+                MainForm.IsHotSwapExiting = false;
+                try { AppTelemetry.ReportIncidentAsync("UPDATE_FAIL", "CRITICAL", "UPDATE_SETUP_LAUNCH_FAILED", ex.ToString()); } catch {}
+                MessageBox.Show("Güncelleme başlatılamadı: " + ex.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
     }
 
 
@@ -31632,7 +31705,9 @@ namespace GoodbyeDPIGUI
                 lblNote.Text = "Kurulumdan sonra yeniden açılır.";
 
                 string tempDir = Path.GetTempPath();
-                string[] downloadCandidates = UpdateManager.BuildDownloadCandidates(_info.DownloadUrl);
+                string[] setupCandidates = UpdateManager.BuildSetupDownloadCandidates(_info);
+                bool useSetupPackage = setupCandidates.Length > 0;
+                string[] downloadCandidates = useSetupPackage ? setupCandidates : UpdateManager.BuildDownloadCandidates(_info.DownloadUrl);
                 if (downloadCandidates.Length == 0)
                 {
                     restoreButtonsOnFailure();
@@ -31854,7 +31929,7 @@ namespace GoodbyeDPIGUI
 
                     _isDownloading = false;
 
-                    string expectedSha = _info.Sha256 == null ? "" : _info.Sha256.Trim();
+                    string expectedSha = (useSetupPackage ? _info.SetupSha256 : _info.Sha256); expectedSha = expectedSha == null ? "" : expectedSha.Trim();
                     string actual = null;
                     if (expectedSha.Length > 0)
                     {
@@ -36415,7 +36490,7 @@ namespace GoodbyeDPIGUI
 
         public static long MeasureDiscordBaselineQuality(out int packetLossPct, out long jitterMs)
         {
-            string[] pool = new string[] { "66.22.244.2", "66.22.244.1" };
+            string[] pool = new string[] { "162.159.135.234", "162.159.130.234" };
             List<long> nodeMedians = new List<long>(2);
             int bestLoss = 100;
             long bestJitter = long.MaxValue;
@@ -36435,7 +36510,7 @@ namespace GoodbyeDPIGUI
 
             if (nodeMedians.Count == 0)
             {
-                return MeasureTargetQualityDetailed("162.159.135.234", 4, 550, out packetLossPct, out jitterMs);
+                return MeasureTargetQualityDetailed("162.159.135.232", 4, 550, out packetLossPct, out jitterMs);
             }
 
             nodeMedians.Sort();
