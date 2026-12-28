@@ -39,3 +39,7 @@ powershell -ExecutionPolicy Bypass -File compile_setup.ps1
 ## Lisans
 
 [MIT](LICENSE) · [GoodbyeDPI](https://github.com/ValdikSS/GoodbyeDPI) (ValdikSS, Apache 2.0) · [WinDivert](https://github.com/basil00/WinDivert) (basil00, LGPLv3/GPLv2)
+
+## Not
+
+Bu uygulama geliştirilirken kod yazımı, hata ayıklama ve arayüz tarafında yapay zeka araçlarından yoğun şekilde yararlanıldı.
