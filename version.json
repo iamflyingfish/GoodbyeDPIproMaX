@@ -1,16 +1,18 @@
 {
-  "version": "0.6.6",
+  "version": "0.6.7",
   "min_supported_version": "0.6.0",
   "mandatory": false,
-  "title": "GoodbyeDPI Pro MAX - v0.6.6 Güncellemesi",
+  "title": "GoodbyeDPI Pro MAX - v0.6.7 Güncellemesi",
   "download_url": "https://raw.githubusercontent.com/iamflyingfish/GoodbyeDPIproMaX/main/GoodbyeDPI-ProMAX.zip",
-  "sha256": "B903438FE6B80A53B1C60A0F1E71CF5B54B6F8E0330FBCDDB118354D7E85B883",
+  "sha256": "A5C9680151A95246553BE3E62AE3B41BA1F5FA0B1143A86D0D51C88E04E4875E",
   "setup_url": "https://raw.githubusercontent.com/iamflyingfish/GoodbyeDPIproMaX/main/ProMAX-Setup.exe",
-  "setup_sha256": "9066E2FB2D89A0C7B1F03BDE46D58325E1362395231AFB9FCAB64760B6C662DB",
+  "release_setup_url": "https://github.com/iamflyingfish/GoodbyeDPIproMaX/releases/download/v0.6.7/ProMAX-Setup.exe",
+  "setup_sha256": "918977CD9829966208E884B9853EA87CF6D3CE9AFF6247A4BEA51EF7304CCB53",
   "changelog": [
-    "Yeni kurulum aracına geçildi, açılışta pencerenin arkada kalması düzeltildi.",
-    "Üstteki ping göstergesi artık Discord ses gecikmesine daha yakın bir değer gösteriyor.",
-    "Bilgisayar açılışında nadir görülen çökme sorunu çözüldü.",
-    "Antivirüs güncellemeyi engellerse artık sebebini açıkça söylüyor."
+    "Windows Defender ve antivirüslerin yanlış uyarı vermesine yol açan indirme ve derleme kalıntıları temizlendi.",
+    "Bilgisayar açılışında otomatik başlama kaydının çalışmamasına neden olan hata düzeltildi.",
+    "Discord ses bağlantısı takibi ve kopma anında otomatik toparlama yeniden çalışır hale getirildi.",
+    "Hız testinde 50 Mbps civarı hatlarda hızın aşırı düşük görünmesi ve güncelleme ekranındaki takılma hataları giderildi.",
+    "Kış efektindeki kar kayması, liste görünümü ve kurulum kaldırma sırasındaki küçük hatalar düzeltildi."
   ]
 }
