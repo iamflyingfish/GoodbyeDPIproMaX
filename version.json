@@ -9,6 +9,7 @@
   "release_setup_url": "https://github.com/iamflyingfish/GoodbyeDPIproMaX/releases/download/v0.6.7/ProMAX-Setup.exe",
   "setup_sha256": "918977CD9829966208E884B9853EA87CF6D3CE9AFF6247A4BEA51EF7304CCB53",
   "changelog": [
+    "Arayüz sadeleştirildi ve çoğu araç AYARLAR(yeni) sekmesine taşındı.",
     "Windows Defender ve antivirüslerin yanlış uyarı vermesine yol açan indirme ve derleme kalıntıları temizlendi.",
     "Bilgisayar açılışında otomatik başlama kaydının çalışmamasına neden olan hata düzeltildi.",
     "Discord ses bağlantısı takibi ve kopma anında otomatik toparlama yeniden çalışır hale getirildi.",
