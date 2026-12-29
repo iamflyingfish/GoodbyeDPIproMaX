@@ -1,13 +1,13 @@
 {
-  "version": "0.6.7",
+  "version": "0.6.75",
   "min_supported_version": "0.6.0",
   "mandatory": false,
-  "title": "GoodbyeDPI Pro MAX - v0.6.7 Güncellemesi",
+  "title": "GoodbyeDPI Pro MAX - v0.6.75 Güncellemesi",
   "download_url": "https://raw.githubusercontent.com/iamflyingfish/GoodbyeDPIproMaX/main/GoodbyeDPI-ProMAX.zip",
-  "sha256": "C315B8FFB7A752EE599DBA4E040263916921E7614C5D26BBA07EF7B847ACEB92",
+  "sha256": "331285D7708751097E4A088EFDD400BC97B55E28FCDA9D6AD61B34202E7F9C6C",
   "setup_url": "https://raw.githubusercontent.com/iamflyingfish/GoodbyeDPIproMaX/main/ProMAX-Setup.exe",
-  "release_setup_url": "https://github.com/iamflyingfish/GoodbyeDPIproMaX/releases/download/v0.6.7/ProMAX-Setup.exe",
-  "setup_sha256": "36626E586D42215EA0496351B9AF7D2BB32E729602C93B6D9B9340A7583A9DA6",
+  "release_setup_url": "https://github.com/iamflyingfish/GoodbyeDPIproMaX/releases/download/v0.6.75/ProMAX-Setup.exe",
+  "setup_sha256": "7B477EB5CF1597DD8A69EA26E91DD51061BCA173F97E4FB035FB8BC031F6F163",
   "changelog": [
     "Discord seste kopma yokken sağ altta gereksiz çıkan Ses Onarıldı uyarıları düzeltildi.",
     "Antivirüslerin yanlış uyarı vermesine yol açan eski kalıntılar ve gereksiz 32-bit dosyalar temizlendi.",
