@@ -4,16 +4,15 @@
   "mandatory": false,
   "title": "GoodbyeDPI Pro MAX - v0.6.7 Güncellemesi",
   "download_url": "https://raw.githubusercontent.com/iamflyingfish/GoodbyeDPIproMaX/main/GoodbyeDPI-ProMAX.zip",
-  "sha256": "A5C9680151A95246553BE3E62AE3B41BA1F5FA0B1143A86D0D51C88E04E4875E",
+  "sha256": "912FB29BE8E761ACF46AEC60C7EBEA90B4D20D9772C48895A9F17CAFCB8ADAC3",
   "setup_url": "https://raw.githubusercontent.com/iamflyingfish/GoodbyeDPIproMaX/main/ProMAX-Setup.exe",
   "release_setup_url": "https://github.com/iamflyingfish/GoodbyeDPIproMaX/releases/download/v0.6.7/ProMAX-Setup.exe",
-  "setup_sha256": "918977CD9829966208E884B9853EA87CF6D3CE9AFF6247A4BEA51EF7304CCB53",
+  "setup_sha256": "FD34F5A9453C39321D86E35C3BCE3C15894D6E1BE19EE23F6257B7DC22490F28",
   "changelog": [
-    "Arayüz sadeleştirildi ve çoğu araç AYARLAR(yeni) sekmesine taşındı.",
-    "Windows Defender ve antivirüslerin yanlış uyarı vermesine yol açan indirme ve derleme kalıntıları temizlendi.",
-    "Bilgisayar açılışında otomatik başlama kaydının çalışmamasına neden olan hata düzeltildi.",
-    "Discord ses bağlantısı takibi ve kopma anında otomatik toparlama yeniden çalışır hale getirildi.",
-    "Güncelleme ekranındaki takılma hataları giderildi.",
-    "Kış efektindeki kar kayması, liste görünümü ve kurulum kaldırma sırasındaki küçük hatalar düzeltildi."
+    "Discord seste kopma yokken sağ altta gereksiz çıkan Ses Onarıldı uyarıları düzeltildi.",
+    "Antivirüslerin yanlış uyarı vermesine yol açan eski kalıntılar ve gereksiz 32-bit dosyalar temizlendi.",
+    "Windows Yüklü Uygulamalar ekranındaki yayıncı adı GoodbyeDPI Pro MAX olarak düzeltildi.",
+    "Sorun giderici raporunda çalışan WinDivert'in devre dışı görünmesi ve çift log kayıtları giderildi.",
+    "İlk tarama sonrası Başlat butonunun kilitli kalması, otomatik başlatma ve kaldırma hataları düzeltildi."
   ]
 }
