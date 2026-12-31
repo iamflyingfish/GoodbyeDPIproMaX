@@ -1,15 +1,18 @@
 {
-  "version": "0.6.75",
+  "version": "0.6.80",
   "min_supported_version": "0.6.0",
-  "mandatory": false,
-  "title": "GoodbyeDPI Pro MAX - v0.6.75 hotfix",
+  "mandatory": true,
+  "title": "GoodbyeDPI Pro MAX - v0.6.80 Güncellemesi",
   "download_url": "https://raw.githubusercontent.com/iamflyingfish/GoodbyeDPIproMaX/main/GoodbyeDPI-ProMAX.zip",
-  "sha256": "331285D7708751097E4A088EFDD400BC97B55E28FCDA9D6AD61B34202E7F9C6C",
+  "sha256": "11D69A7B2D2F7C961B84387178E28AD65B7A7715FCAC145682D7EB5EDAAE100E",
   "setup_url": "https://raw.githubusercontent.com/iamflyingfish/GoodbyeDPIproMaX/main/ProMAX-Setup.exe",
-  "release_setup_url": "https://github.com/iamflyingfish/GoodbyeDPIproMaX/releases/download/v0.6.75/ProMAX-Setup.exe",
-  "setup_sha256": "7B477EB5CF1597DD8A69EA26E91DD51061BCA173F97E4FB035FB8BC031F6F163",
+  "release_setup_url": "https://github.com/iamflyingfish/GoodbyeDPIproMaX/releases/download/v0.6.80/ProMAX-Setup.exe",
+  "setup_sha256": "4EA67A11CE2EF7DD603E9C2258B537F025F94EAE92F12FC4D5E88FED54F5AC40",
   "changelog": [
-    "bazı tespit edilen hatalar giderildi",
-    "",
+    "Ayarlar'a Görünüm sayfası eklendi: tema seçimi, açılış animasyonu önizleme/kapatma ve Düşük hareket modu.",
+    "Eski beyaz Windows uyarı kutuları kaldırıldı; tüm yan pencereler yeni koyu görünüme uyarlandı.",
+    "Profil ve DNS menüleri belirginleştirildi; alt pencerelere arka plan karartması ve canlı koruma efektleri eklendi.",
+    "Kar efekti biraz daha belirginleştirildi ve 2026 biterken ufak bir yılbaşı sürprizi eklendi.",
+    "Açılış animasyonu önizleme, profil geçişi ve pencere çakışmalarındaki ufak hatalar düzeltildi."
   ]
 }
