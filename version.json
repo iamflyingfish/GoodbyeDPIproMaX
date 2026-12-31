@@ -10,7 +10,6 @@
   "setup_sha256": "4EA67A11CE2EF7DD603E9C2258B537F025F94EAE92F12FC4D5E88FED54F5AC40",
   "changelog": [
     "Ayarlar'a Görünüm sayfası eklendi: tema seçimi, açılış animasyonu önizleme/kapatma ve Düşük hareket modu.",
-    "Eski beyaz Windows uyarı kutuları kaldırıldı; tüm yan pencereler yeni koyu görünüme uyarlandı.",
     "Profil ve DNS menüleri belirginleştirildi; alt pencerelere arka plan karartması ve canlı koruma efektleri eklendi.",
     "Kar efekti biraz daha belirginleştirildi ve 2026 biterken ufak bir yılbaşı sürprizi eklendi.",
     "Açılış animasyonu önizleme, profil geçişi ve pencere çakışmalarındaki ufak hatalar düzeltildi."
